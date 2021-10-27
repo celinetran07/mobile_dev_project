@@ -1,10 +1,14 @@
 package com.example.budget_app
 
+import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuInflater
 import android.view.MenuItem
+import android.view.View
+
+const val ABOUT_INFO = "com.example.budget_app.INFO"
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -22,6 +26,7 @@ class MainActivity : AppCompatActivity() {
         return when (item.itemId) {
             R.id.about -> {
                 //call method to do something
+                displayAbout()
                 true
             }
             R.id.add_spending -> {
@@ -39,5 +44,13 @@ class MainActivity : AppCompatActivity() {
             else -> super.onOptionsItemSelected(item)
         }
     }
+
+    fun displayAbout(view: View) {
+        // Do something in response to clicking menu option
+        val intent = Intent(this, DisplayAboutInfo::class.java).apply{}
+        startActivity(intent)
+
+    }
+
 
 }
