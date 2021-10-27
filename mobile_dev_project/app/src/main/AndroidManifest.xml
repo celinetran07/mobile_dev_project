@@ -10,6 +10,12 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Budget_App">
         <activity
+            android:name=".AddSpending"
+            android:exported="true" />
+        <activity
+            android:name=".AddSpeding"
+            android:exported="true" />
+        <activity
             android:name=".DisplayAboutInfo"
             android:exported="false" />
         <activity
