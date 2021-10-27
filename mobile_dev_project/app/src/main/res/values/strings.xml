@@ -1,3 +1,13 @@
 <resources>
     <string name="app_name">Budget_App</string>
+    <string name="menu_option1">About</string>
+    <string name="menu_option2">Add Spending</string>
+    <string name="menu_option3">Clear Entries</string>
+    <string name="menu_option4">Display Current Status</string>
+    <string name="category1">Transportation</string>
+    <string name="category2">Home food</string>
+    <string name="category3">Junk Food</string>
+    <string name="category4">Entertainment</string>
+    <string name="category5">Housing</string>
+    <string name="category6">Gifts</string>
 </resources>
