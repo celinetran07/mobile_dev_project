@@ -31,6 +31,7 @@ class MainActivity : AppCompatActivity() {
             }
             R.id.add_spending -> {
                 //call method to do something
+                addSpending()
                 true
             }
             R.id.clear_entries -> {
@@ -45,9 +46,16 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    fun displayAbout() {
+    private fun displayAbout() {
         // Do something in response to clicking menu option
         val intent = Intent(this, DisplayAboutInfo::class.java).apply{}
+        startActivity(intent)
+
+    }
+
+    private fun addSpending() {
+        // Do something in response to clicking menu option
+        val intent = Intent(this, AddSpending::class.java).apply{}
         startActivity(intent)
 
     }

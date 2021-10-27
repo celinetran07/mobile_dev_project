@@ -12,16 +12,14 @@
         android:id="@+id/categoryFourEditText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="28dp"
-        android:layout_marginEnd="84dp"
         android:ems="10"
         android:inputType="numberDecimal"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintHorizontal_bias="0.282"
         app:layout_constraintStart_toEndOf="@+id/categoryFourTextView7"
         app:layout_constraintTop_toBottomOf="@+id/categoryThreeEditText"
-        app:layout_constraintVertical_bias="0.0" />
+        app:layout_constraintVertical_bias="0.071" />
 
     <EditText
         android:id="@+id/categorySixEditText"
@@ -31,37 +29,24 @@
         android:inputType="numberDecimal"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.204"
+        app:layout_constraintHorizontal_bias="0.538"
         app:layout_constraintStart_toEndOf="@+id/categorySixTextView"
         app:layout_constraintTop_toBottomOf="@+id/categoryFiveEditText"
-        app:layout_constraintVertical_bias="0.144" />
+        app:layout_constraintVertical_bias="0.15" />
 
     <EditText
         android:id="@+id/categoryFiveEditText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginEnd="100dp"
+        android:layout_marginTop="36dp"
         android:ems="10"
         android:inputType="numberDecimal"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintHorizontal_bias="0.466"
         app:layout_constraintStart_toEndOf="@+id/categoryFiveTextView"
         app:layout_constraintTop_toBottomOf="@+id/categoryFourEditText"
-        app:layout_constraintVertical_bias="0.11" />
-
-    <EditText
-        android:id="@+id/categoryThreeEditText"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:ems="10"
-        android:inputType="numberDecimal"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.204"
-        app:layout_constraintStart_toEndOf="@+id/categoryThreeTextView"
-        app:layout_constraintTop_toBottomOf="@+id/categoryTwoEditText"
-        app:layout_constraintVertical_bias="0.057" />
+        app:layout_constraintVertical_bias="0.0" />
 
     <EditText
         android:id="@+id/categoryTwoEditText"
@@ -72,10 +57,36 @@
         android:inputType="numberDecimal"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.204"
+        app:layout_constraintHorizontal_bias="0.396"
         app:layout_constraintStart_toEndOf="@+id/categoryTwoTextView"
         app:layout_constraintTop_toBottomOf="@+id/categoryOneEditText"
         app:layout_constraintVertical_bias="0.0" />
+
+    <EditText
+        android:id="@+id/categoryOneEditText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:ems="10"
+        android:inputType="numberDecimal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.263"
+        app:layout_constraintStart_toEndOf="@+id/category1TextView"
+        app:layout_constraintTop_toBottomOf="@+id/addSpendingTitleTextView"
+        app:layout_constraintVertical_bias="0.058" />
+
+    <EditText
+        android:id="@+id/categoryThreeEditText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:ems="10"
+        android:inputType="numberDecimal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.416"
+        app:layout_constraintStart_toEndOf="@+id/categoryThreeTextView"
+        app:layout_constraintTop_toBottomOf="@+id/categoryTwoEditText"
+        app:layout_constraintVertical_bias="0.055" />
 
     <TextView
         android:id="@+id/categoryFourTextView7"
@@ -137,21 +148,6 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.077" />
 
-    <EditText
-        android:id="@+id/categoryOneEditText"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:layout_marginEnd="72dp"
-        android:ems="10"
-        android:inputType="numberDecimal"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.204"
-        app:layout_constraintStart_toEndOf="@+id/category1TextView"
-        app:layout_constraintTop_toBottomOf="@+id/addSpendingTitleTextView"
-        app:layout_constraintVertical_bias="0.066" />
-
     <Button
         android:id="@+id/addSpendingButton"
         android:layout_width="wrap_content"
@@ -162,7 +158,7 @@
         app:layout_constraintHorizontal_bias="0.498"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/categorySixEditText"
-        app:layout_constraintVertical_bias="0.387" />
+        app:layout_constraintVertical_bias="0.388" />
 
     <TextView
         android:id="@+id/categoryTwoTextView"
