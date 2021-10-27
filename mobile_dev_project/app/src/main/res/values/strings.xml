@@ -11,8 +11,8 @@
     <string name="category4">Entertainment</string>
     <string name="category5">Housing</string>
     <string name="category6">Gifts</string>
-    <string name="names1">Cathy Tham, 1944919</string>
-    <string name="names2">Celine Tran, 1938648</string>
-    <string name="names3">Maria Barba, 1932657</string>
+    <string name="names1">Cathy Tham, 1944919 \n</string>
+    <string name="names2">Celine Tran, 1938648 \n</string>
+    <string name="names3">Maria Barba, 1932657 \n</string>
     <string name="version">Version 1.0</string>
 </resources>

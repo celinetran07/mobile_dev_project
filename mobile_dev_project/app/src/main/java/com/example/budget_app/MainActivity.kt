@@ -45,7 +45,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    fun displayAbout(view: View) {
+    fun displayAbout() {
         // Do something in response to clicking menu option
         val intent = Intent(this, DisplayAboutInfo::class.java).apply{}
         startActivity(intent)
