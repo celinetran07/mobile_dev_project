@@ -14,4 +14,7 @@
     <string name="names">Cathy Tham, 1944919 \nCeline Tran, 1938648 \nMaria Barba, 1932657</string>
     <string name="version">Version 1.0</string>
     <string name="buttonAddSpending">Add</string>
+    <string name="confirmationText">Do you want to clear all spending entries?</string>
+    <string name="buttonClearEntries">Clear</string>
+    <string name="toastMessage">Every entry is now cleared</string>
 </resources>

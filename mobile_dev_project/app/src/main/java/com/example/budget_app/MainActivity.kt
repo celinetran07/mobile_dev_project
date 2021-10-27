@@ -36,6 +36,7 @@ class MainActivity : AppCompatActivity() {
             }
             R.id.clear_entries -> {
                 //call method to do something
+                clearEntries()
                 true
             }
             R.id.current_status -> {
@@ -56,6 +57,13 @@ class MainActivity : AppCompatActivity() {
     private fun addSpending() {
         // Do something in response to clicking menu option
         val intent = Intent(this, AddSpending::class.java).apply{}
+        startActivity(intent)
+
+    }
+
+    private fun clearEntries() {
+        // Do something in response to clicking menu option
+        val intent = Intent(this, ClearEntities::class.java).apply{}
         startActivity(intent)
 
     }
