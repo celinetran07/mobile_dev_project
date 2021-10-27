@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<menu xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:id="@+id/file"
-        android:title="@string/menu_title" >
-        <!-- "file" submenu -->
-        <menu>
-            <item android:id="@+id/about" android:title="@string/menu_option1" />
-            <item android:id="@+id/add_spending" android:title="@string/menu_option2" />
-            <item android:id="@+id/clear_entries" android:title="@string/menu_option3" />
-            <item android:id="@+id/current_status" android:title="@string/menu_option4" />
-        </menu>
-    </item>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:showIn="navigation_view">
+    <group android:checkableBehavior="single">
+        <item android:id="@+id/about" android:title="@string/menu_option1" />
+        <item android:id="@+id/add_spending" android:title="@string/menu_option2" />
+        <item android:id="@+id/clear_entries" android:title="@string/menu_option3" />
+        <item android:id="@+id/current_status" android:title="@string/menu_option4" />
+    </group>
 </menu>
+
