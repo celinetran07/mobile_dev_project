@@ -41,6 +41,7 @@ class MainActivity : AppCompatActivity() {
             }
             R.id.current_status -> {
                 //call method to do something
+                displayStatus()
                 true
             }
             else -> super.onOptionsItemSelected(item)
@@ -64,6 +65,13 @@ class MainActivity : AppCompatActivity() {
     private fun clearEntries() {
         // Do something in response to clicking menu option
         val intent = Intent(this, ClearEntities::class.java).apply{}
+        startActivity(intent)
+
+    }
+
+    private fun displayStatus() {
+        // Do something in response to clicking menu option
+        val intent = Intent(this, DisplayStatus::class.java).apply{}
         startActivity(intent)
 
     }
