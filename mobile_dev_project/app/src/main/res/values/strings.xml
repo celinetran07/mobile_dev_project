@@ -17,4 +17,8 @@
     <string name="confirmationText">Do you want to clear all spending entries?</string>
     <string name="buttonClearEntries">Clear</string>
     <string name="toastMessage">Every entry is now cleared</string>
+    <string name="confirmationTitle">Are You Sure?</string>
+    <string name="confirmationMessage">Do you want to clear all entries?</string>
+    <string name="alertYesButton">Yes</string>
+    <string name="alertNoButton">No</string>
 </resources>
