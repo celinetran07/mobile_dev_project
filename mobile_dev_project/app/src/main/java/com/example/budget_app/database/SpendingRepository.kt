@@ -4,7 +4,7 @@ import androidx.lifecycle.LiveData
 
 class SpendingRepository (private val spendingDao: SpendingDao){
     val readDataVal:LiveData<List<Spending>> = spendingDao.readAllData();
-    suspend fun addSpending(spending : Spending){
+    suspend fun addSpending(spending: Spending){
         spendingDao.addSpending(spending)
     }
 }

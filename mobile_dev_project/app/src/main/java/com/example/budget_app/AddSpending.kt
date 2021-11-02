@@ -7,12 +7,15 @@ import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
 import androidx.core.content.ContentProviderCompat.requireContext
+import androidx.lifecycle.ViewModelProvider
 import com.example.budget_app.database.Spending
 import com.example.budget_app.database.SpendingViewModel
 
 
 class AddSpending : AppCompatActivity() {
+    private lateinit var mySpendingViewModel: SpendingViewModel
     override fun onCreate(savedInstanceState: Bundle?) {
+        mySpendingViewModel = ViewModelProvider(this).get(SpendingViewModel::class.java)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_add_spending)
         //get the value of the user input for category one, transportation
@@ -53,12 +56,12 @@ class AddSpending : AppCompatActivity() {
             val spendingCat5 = Spending(4, resources.getString(R.string.category5), housingSpendingSum)
             val spendingCat6= Spending(5, resources.getString(R.string.category6), giftsSpendingSum)
             // Add Data to Database
-            SpendingViewModel.addSpending(spendingCat1)
-            SpendingViewModel.addSpending(spendingCat1)
-            SpendingViewModel.addSpending(spendingCat1)
-            SpendingViewModel.addSpending(spendingCat1)
-            SpendingViewModel.addSpending(spendingCat1)
-            SpendingViewModel.addSpending(spendingCat1)
+            mySpendingViewModel.addSpending(spendingCat1)
+            mySpendingViewModel.addSpending(spendingCat2)
+            mySpendingViewModel.addSpending(spendingCat3)
+            mySpendingViewModel.addSpending(spendingCat4)
+            mySpendingViewModel.addSpending(spendingCat5)
+            mySpendingViewModel.addSpending(spendingCat6)
             val toastStringCorrect =resources.getString(R.string.correctAdd)
             Toast.makeText(applicationContext,toastStringCorrect, Toast.LENGTH_LONG).show()
 
