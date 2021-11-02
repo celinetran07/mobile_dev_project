@@ -15,7 +15,7 @@ class SpendingViewModel(application : Application) : AndroidViewModel(applicatio
     init {
         val spendingDao = SpendingDatabase.returnDatabase(application).spendingDao()
         repository = SpendingRepository(spendingDao)
-        readAllData = repository.readDataVals
+        readAllData = repository.readDataVal
     }
 
     fun addSpendingVal(spending: Spending){
