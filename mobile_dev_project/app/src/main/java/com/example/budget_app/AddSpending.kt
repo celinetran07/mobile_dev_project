@@ -4,6 +4,7 @@ import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.text.TextUtils
 import android.widget.Button
+import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.core.content.ContentProviderCompat.requireContext
@@ -13,40 +14,48 @@ import com.example.budget_app.database.SpendingViewModel
 
 
 class AddSpending : AppCompatActivity() {
-    private lateinit var mySpendingViewModel: SpendingViewModel
+    //private lateinit var mySpendingViewModel: SpendingViewModel
     override fun onCreate(savedInstanceState: Bundle?) {
-        mySpendingViewModel = ViewModelProvider(this).get(SpendingViewModel::class.java)
+        //mySpendingViewModel = ViewModelProvider(this).get(SpendingViewModel::class.java)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_add_spending)
         //get the value of the user input for category one, transportation
-        val getTransportationSpending = findViewById<TextView>(R.id.categoryOneEditText)
-        val transportSpendingSum=getTransportationSpending.text.toString().toDouble()
+        val getTransportationSpending = findViewById<EditText>(R.id.categoryOneEditText)
         //get the value of the user input for category one, home food
-        val getHomeFoodSpending = findViewById<TextView>(R.id.categoryTwoEditText)
-        val homeSpendingSum=getHomeFoodSpending.text.toString().toDouble()
+        val getHomeFoodSpending = findViewById<EditText>(R.id.categoryTwoEditText)
         //get the value of the user input for category one, junk food
-        val getJunkFoodSpending = findViewById<TextView>(R.id.categoryThreeEditText)
-        val junkSpendingSum=getJunkFoodSpending.text.toString().toDouble()
+        val getJunkFoodSpending = findViewById<EditText>(R.id.categoryThreeEditText)
         //get the value of the user input for category one, entertainment
-        val getEntertainmentSpending = findViewById<TextView>(R.id.categoryFourEditText)
-        val entertainmentSpendingSum=getEntertainmentSpending.text.toString().toDouble()
+        val getEntertainmentSpending = findViewById<EditText>(R.id.categoryFourEditText)
         //get the value of the user input for category one, housing
-        val getHousingSpending = findViewById<TextView>(R.id.categoryFiveEditText)
-        val housingSpendingSum=getHousingSpending.text.toString().toDouble()
+        val getHousingSpending = findViewById<EditText>(R.id.categoryFiveEditText)
         //get the value of the user input for category one, gifts
-        val getGiftsSpending = findViewById<TextView>(R.id.categorySixEditText)
-        val giftsSpendingSum=getGiftsSpending.text.toString().toDouble()
+        val getGiftsSpending = findViewById<EditText>(R.id.categorySixEditText)
+        if (getTransportationSpending.text.toString().isNotEmpty() &&
+            getHomeFoodSpending.text.toString().isNotEmpty() &&
+            getJunkFoodSpending.text.toString().isNotEmpty() &&
+            getEntertainmentSpending.text.toString().isNotEmpty() &&
+            getHousingSpending.text.toString().isNotEmpty() &&
+            getGiftsSpending.text.toString().isNotEmpty()) {
 
-        //take as input the button value and set to a value
-        val addSpendingBtn = findViewById<Button>(R.id.addSpendingButton)
-        //when the button is clicked, calls method that adds information to database
-        addSpendingBtn.setOnClickListener {
-            Toast.makeText(applicationContext,"Clicked dsfs!", Toast.LENGTH_LONG).show()
-            //insertSpendingDataToDB(transportSpendingSum,homeSpendingSum,junkSpendingSum,entertainmentSpendingSum,housingSpendingSum,giftsSpendingSum);
+            val transportSpendingSum = getTransportationSpending.text.toString()
+            val homeSpendingSum=getHomeFoodSpending.text.toString().toDouble()
+            val junkSpendingSum=getJunkFoodSpending.text.toString().toDouble()
+            val entertainmentSpendingSum=getEntertainmentSpending.text.toString().toDouble()
+            val housingSpendingSum=getHousingSpending.text.toString().toDouble()
+            val giftsSpendingSum=getGiftsSpending.text.toString().toDouble()
+
+            //take as input the button value and set to a value
+            val addSpendingBtn = findViewById<Button>(R.id.addSpendingButton)
+            //when the button is clicked, calls method that adds information to database
+            addSpendingBtn.setOnClickListener {
+                Toast.makeText(applicationContext, "Clicked dsfs!", Toast.LENGTH_LONG).show()
+                //insertSpendingDataToDB(transportSpendingSum,homeSpendingSum,junkSpendingSum,entertainmentSpendingSum,housingSpendingSum,giftsSpendingSum);
+            }
         }
     }
 
-    private fun insertSpendingDataToDB(transportSpendingSum : Double ,homeSpendingSum : Double,junkSpendingSum : Double ,entertainmentSpendingSum : Double ,housingSpendingSum : Double ,giftsSpendingSum : Double)  {
+    /**private fun insertSpendingDataToDB(transportSpendingSum : Double ,homeSpendingSum : Double,junkSpendingSum : Double ,entertainmentSpendingSum : Double ,housingSpendingSum : Double ,giftsSpendingSum : Double)  {
         Toast.makeText(applicationContext,"Clicked !", Toast.LENGTH_LONG).show()
         if(inputCheck(transportSpendingSum,homeSpendingSum,junkSpendingSum,entertainmentSpendingSum,housingSpendingSum,giftsSpendingSum)){
             // Create Spending obj
@@ -75,6 +84,6 @@ class AddSpending : AppCompatActivity() {
         return !(transportSpendingSum.toString().isEmpty() && homeSpendingSum.toString().isEmpty() &&
                 junkSpendingSum.toString().isEmpty() && entertainmentSpendingSum.toString().isEmpty() &&
                 housingSpendingSum.toString().isEmpty() && giftsSpendingSum.toString().isEmpty())
-    }
+    }**/
 
 }
