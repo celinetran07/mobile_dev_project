@@ -18,7 +18,7 @@ class SpendingViewModel(application : Application) : AndroidViewModel(applicatio
         readAllData = repository.readDataVal
     }
 
-    fun addSpendingVal(spending: Spending){
+     fun addSpending(spending: Spending){
         viewModelScope.launch(Dispatchers.IO) {
             repository.addSpending(spending)
         }
