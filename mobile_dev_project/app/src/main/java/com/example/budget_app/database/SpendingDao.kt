@@ -9,7 +9,7 @@ import androidx.room.Query
 @Dao
 interface SpendingDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
-    suspend fun addSpending(spending: Spending)
+    suspend fun addSpending(spending: Spending) : Long
     @Query("SELECT * FROM spending_table ORDER BY totalSpending ASC")
     fun readAllData() : LiveData<List<Spending>>
 }

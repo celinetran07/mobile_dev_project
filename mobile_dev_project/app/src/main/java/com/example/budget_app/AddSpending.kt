@@ -41,12 +41,13 @@ class AddSpending : AppCompatActivity() {
         val addSpendingBtn = findViewById<Button>(R.id.addSpendingButton)
         //when the button is clicked, calls method that adds information to database
         addSpendingBtn.setOnClickListener {
-            insertSpendingDataToDB(transportSpendingSum,homeSpendingSum,junkSpendingSum,entertainmentSpendingSum,housingSpendingSum,giftsSpendingSum);
+            Toast.makeText(applicationContext,"Clicked dsfs!", Toast.LENGTH_LONG).show()
+            //insertSpendingDataToDB(transportSpendingSum,homeSpendingSum,junkSpendingSum,entertainmentSpendingSum,housingSpendingSum,giftsSpendingSum);
         }
     }
 
     private fun insertSpendingDataToDB(transportSpendingSum : Double ,homeSpendingSum : Double,junkSpendingSum : Double ,entertainmentSpendingSum : Double ,housingSpendingSum : Double ,giftsSpendingSum : Double)  {
-
+        Toast.makeText(applicationContext,"Clicked !", Toast.LENGTH_LONG).show()
         if(inputCheck(transportSpendingSum,homeSpendingSum,junkSpendingSum,entertainmentSpendingSum,housingSpendingSum,giftsSpendingSum)){
             // Create Spending obj
             val spendingCat1 = Spending(0, resources.getString(R.string.category1), transportSpendingSum)
