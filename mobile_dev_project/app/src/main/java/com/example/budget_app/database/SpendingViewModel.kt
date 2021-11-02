@@ -22,6 +22,11 @@ class SpendingViewModel(application : Application) : AndroidViewModel(applicatio
             repository.addSpending(user)
         }
     }
+    fun deleteAllSpending(){
+        viewModelScope.launch(Dispatchers.IO) {
+            repository.deleteAllSpending()
+        }
+    }
     }
 
 

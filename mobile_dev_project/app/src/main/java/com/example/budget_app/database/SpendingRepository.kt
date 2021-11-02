@@ -7,4 +7,7 @@ class SpendingRepository (private val spendingDao: SpendingDao){
     suspend fun addSpending(spending: Spending){
         spendingDao.addSpending(spending)
     }
+    suspend fun deleteAllSpending(){
+        spendingDao.deleteAllSpending()
+    }
 }
