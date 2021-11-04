@@ -9,7 +9,7 @@ interface SpendingDao {
     suspend fun addSpending(spending: Spending):Long
 
     @Query("SELECT * FROM spending_table ORDER BY totalSpending ASC")
-    fun readAllData() : LiveData<List<Spending>>
+    fun readAllData() : List<Spending>
     
     @Query("DELETE FROM spending_table")
     suspend fun deleteAllSpending()

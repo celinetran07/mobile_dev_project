@@ -9,13 +9,13 @@ import kotlinx.coroutines.launch
 
 class SpendingViewModel(application : Application) : AndroidViewModel(application){
 
-    private val readAllData: LiveData<List<Spending>>
+
     private val repository: SpendingRepository
 
     init {
         val spendingDao = SpendingDatabase.returnDatabase(application).spendingDao()
         repository = SpendingRepository(spendingDao)
-        readAllData = repository.readDataVal
+
     }
     fun addSpending(user: Spending){
         viewModelScope.launch(Dispatchers.IO) {
@@ -27,6 +27,13 @@ class SpendingViewModel(application : Application) : AndroidViewModel(applicatio
             repository.deleteAllSpending()
         }
     }
+    //private val readAllData: List<Spending>
+    fun getAllValues(): List<Spending> {
+        val readData = repository.readDataVal;
+        return readData;
     }
+
+
+}
 
 

@@ -6,11 +6,24 @@ import android.os.Bundle
 import android.view.Menu
 import android.view.MenuInflater
 import android.view.MenuItem
+import android.widget.Toast
+import androidx.lifecycle.ViewModelProvider
+import com.example.budget_app.database.SpendingViewModel
 
 class DisplayStatus : AppCompatActivity() {
+    private lateinit var mySpendingViewModel: SpendingViewModel
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_display_status)
+        mySpendingViewModel = ViewModelProvider(this).get(SpendingViewModel::class.java)
+        val totalSpending = mySpendingViewModel.getAllValues();
+
+
+        
+        println("HELLO")
+        println(totalSpending[0].category + totalSpending[0].totalSpending)
+        Toast.makeText(applicationContext, "HELLO "+ totalSpending[0].category + totalSpending[0].totalSpending, Toast.LENGTH_LONG).show()
+
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {

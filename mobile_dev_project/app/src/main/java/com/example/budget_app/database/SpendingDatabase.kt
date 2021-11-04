@@ -21,7 +21,7 @@ abstract class SpendingDatabase : RoomDatabase(){
                     context.applicationContext,
                     SpendingDatabase::class.java,
                     "spending_database"
-                ).build()
+                ).createFromAsset("databases/spending_database").allowMainThreadQueries().build()
                 INSTANCE = instance
                 return instance
             }
