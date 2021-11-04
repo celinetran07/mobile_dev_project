@@ -19,6 +19,7 @@ import com.example.budget_app.database.SpendingViewModel
 
 class AddSpending : AppCompatActivity() {
     private lateinit var mySpendingViewModel: SpendingViewModel
+    private val totalSpending = mySpendingViewModel.getAllValues();
     override fun onCreate(savedInstanceState: Bundle?) {
         mySpendingViewModel = ViewModelProvider(this).get(SpendingViewModel::class.java)
         super.onCreate(savedInstanceState)
@@ -38,6 +39,9 @@ class AddSpending : AppCompatActivity() {
 
         //take as input the button value and set to a value
         val addSpendingBtn = findViewById<Button>(R.id.addSpendingButton)
+
+
+
         //when the button is clicked, calls method that adds information to database
         addSpendingBtn.setOnClickListener {
             if (getHomeFoodSpending.text.toString().isNotEmpty() &&
@@ -45,18 +49,17 @@ class AddSpending : AppCompatActivity() {
                 getEntertainmentSpending.text.toString().isNotEmpty() &&
                 getHousingSpending.text.toString().isNotEmpty() &&
                 getGiftsSpending.text.toString().isNotEmpty()){
-
+//                if(totalSpending.isEmpty()){
+//                    insertSpendingDataToDB(0.00,0.00,0.00,0.00,0.00,0.00);
+//                }else {
                     val transportSpendingSum = getTransportationSpending.text.toString().toDouble()
-                    val homeSpendingSum=getHomeFoodSpending.text.toString().toDouble()
-                    val junkSpendingSum=getJunkFoodSpending.text.toString().toDouble()
-                    val entertainmentSpendingSum=getEntertainmentSpending.text.toString().toDouble()
-                    val housingSpendingSum=getHousingSpending.text.toString().toDouble()
-                    val giftsSpendingSum=getGiftsSpending.text.toString().toDouble()
-
-                    //Toast.makeText(applicationContext,giftsSpendingSum.toString(),Toast.LENGTH_LONG).show()
+                    val homeSpendingSum = getHomeFoodSpending.text.toString().toDouble()
+                    val junkSpendingSum = getJunkFoodSpending.text.toString().toDouble()
+                    val entertainmentSpendingSum = getEntertainmentSpending.text.toString().toDouble()
+                    val housingSpendingSum = getHousingSpending.text.toString().toDouble()
+                    val giftsSpendingSum = getGiftsSpending.text.toString().toDouble()
                     insertSpendingDataToDB(transportSpendingSum,homeSpendingSum,junkSpendingSum,entertainmentSpendingSum,housingSpendingSum,giftsSpendingSum);
-
-
+//                }
         }
     }
 }
@@ -126,19 +129,34 @@ class AddSpending : AppCompatActivity() {
         Toast.makeText(applicationContext,"Clicked !", Toast.LENGTH_LONG).show()
         if(inputCheck(transportSpendingSum,homeSpendingSum,junkSpendingSum,entertainmentSpendingSum,housingSpendingSum,giftsSpendingSum)){
             // Create Spending obj
-            val spendingCat1 = Spending(0, resources.getString(R.string.category1), transportSpendingSum)
-            val spendingCat2 = Spending(1, resources.getString(R.string.category2), homeSpendingSum)
-            val spendingCat3 = Spending(2, resources.getString(R.string.category3), junkSpendingSum)
-            val spendingCat4 = Spending(3, resources.getString(R.string.category4), entertainmentSpendingSum)
-            val spendingCat5 = Spending(4, resources.getString(R.string.category5), housingSpendingSum)
-            val spendingCat6= Spending(5, resources.getString(R.string.category6), giftsSpendingSum)
-            // Add Data to Database
-            mySpendingViewModel.addSpending(spendingCat1)
-            mySpendingViewModel.addSpending(spendingCat2)
-            mySpendingViewModel.addSpending(spendingCat3)
-            mySpendingViewModel.addSpending(spendingCat4)
-            mySpendingViewModel.addSpending(spendingCat5)
-            mySpendingViewModel.addSpending(spendingCat6)
+//            val spendingCat1 = Spending(0, resources.getString(R.string.category1), transportSpendingSum)
+//            val spendingCat2 = Spending(1, resources.getString(R.string.category2), homeSpendingSum)
+//            val spendingCat3 = Spending(2, resources.getString(R.string.category3), junkSpendingSum)
+//            val spendingCat4 = Spending(3, resources.getString(R.string.category4), entertainmentSpendingSum)
+//            val spendingCat5 = Spending(4, resources.getString(R.string.category5), housingSpendingSum)
+//            val spendingCat6= Spending(5, resources.getString(R.string.category6), giftsSpendingSum)
+//            // Add Data to Database
+//            mySpendingViewModel.addSpending(spendingCat1)
+//            mySpendingViewModel.addSpending(spendingCat2)
+//            mySpendingViewModel.addSpending(spendingCat3)
+//            mySpendingViewModel.addSpending(spendingCat4)
+//            mySpendingViewModel.addSpending(spendingCat5)
+//            mySpendingViewModel.addSpending(spendingCat6)
+            val spendingCat1 = Spending(totalSpending[0].id, totalSpending[0].category, transportSpendingSum)
+            val spendingCat2 = Spending(totalSpending[1].id, totalSpending[1].category, homeSpendingSum, )
+            val spendingCat3 = Spending(totalSpending[2].id, totalSpending[2].category, junkSpendingSum, )
+            val spendingCat4 = Spending(totalSpending[3].id, totalSpending[3].category, entertainmentSpendingSum, )
+            val spendingCat5 = Spending(totalSpending[4].id, totalSpending[4].category, housingSpendingSum, )
+            val spendingCat6 = Spending(totalSpending[5].id, totalSpending[5].category, giftsSpendingSum, )
+            // Update Current Spending
+            mySpendingViewModel.updateSpending(spendingCat1)
+            mySpendingViewModel.updateSpending(spendingCat2)
+            mySpendingViewModel.updateSpending(spendingCat3)
+            mySpendingViewModel.updateSpending(spendingCat4)
+            mySpendingViewModel.updateSpending(spendingCat5)
+            mySpendingViewModel.updateSpending(spendingCat6)
+
+
             val toastStringCorrect =resources.getString(R.string.correctAdd)
             Toast.makeText(applicationContext,toastStringCorrect, Toast.LENGTH_LONG).show()
 

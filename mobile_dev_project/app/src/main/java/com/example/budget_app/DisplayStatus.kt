@@ -42,7 +42,7 @@ class DisplayStatus : AppCompatActivity() {
         housingSpending.text=totalSpending[4].totalSpending.toString()
         //set gifts spending
         giftsSpending.text=totalSpending[5].totalSpending.toString()
-        
+
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {

@@ -32,6 +32,12 @@ class SpendingViewModel(application : Application) : AndroidViewModel(applicatio
         val readData = repository.readDataVal;
         return readData;
     }
+    fun updateSpending(spending: Spending){
+        viewModelScope.launch(Dispatchers.IO) {
+            repository.updateSpending(spending)
+        }
+    }
+
 
 
 }
