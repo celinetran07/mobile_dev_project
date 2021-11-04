@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.view.Menu
 import android.view.MenuInflater
 import android.view.MenuItem
+import android.widget.TextView
 import android.widget.Toast
 import androidx.lifecycle.ViewModelProvider
 import com.example.budget_app.database.SpendingViewModel
@@ -17,13 +18,31 @@ class DisplayStatus : AppCompatActivity() {
         setContentView(R.layout.activity_display_status)
         mySpendingViewModel = ViewModelProvider(this).get(SpendingViewModel::class.java)
         val totalSpending = mySpendingViewModel.getAllValues();
-
-
+        //get the value of the user input for category ,one transportation
+        val transportationSpending = findViewById<TextView>(R.id.transportationStatusTextView)
+        //get the value of the user input for category two, home food
+        val homeFoodSpending = findViewById<TextView>(R.id.homeFoodStatusTextView)
+        //get the value of the user input for category three, junk food
+        val junkFoodSpending = findViewById<TextView>(R.id.junkFoodStatusTextView)
+        //get the value of the user input for category four, entertainment
+        val entertainmentSpending = findViewById<TextView>(R.id.entertainmentStatusTextView)
+        //get the value of the user input for category five, housing
+        val housingSpending = findViewById<TextView>(R.id.housingStatusTextView)
+        //get the value of the user input for category ,six gifts
+        val giftsSpending = findViewById<TextView>(R.id.giftsStatusTextView)
+        //set transportation spending
+        transportationSpending.text=totalSpending[0].totalSpending.toString()
+        //set home food spending
+        homeFoodSpending.text=totalSpending[1].totalSpending.toString()
+        //set junk food spending
+        junkFoodSpending.text=totalSpending[2].totalSpending.toString()
+        //set entertainment spending
+        entertainmentSpending.text=totalSpending[3].totalSpending.toString()
+        //set housing spending
+        housingSpending.text=totalSpending[4].totalSpending.toString()
+        //set gifts spending
+        giftsSpending.text=totalSpending[5].totalSpending.toString()
         
-        println("HELLO")
-        println(totalSpending[0].category + totalSpending[0].totalSpending)
-        Toast.makeText(applicationContext, "HELLO "+ totalSpending[0].category + totalSpending[0].totalSpending, Toast.LENGTH_LONG).show()
-
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
