@@ -18,9 +18,7 @@
         <activity
             android:name=".AddSpending"
             android:exported="true" />
-        <activity
-            android:name=".AddSpeding"
-            android:exported="true" />
+
         <activity
             android:name=".DisplayAboutInfo"
             android:exported="false" />
