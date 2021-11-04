@@ -156,12 +156,12 @@ class AddSpending : AppCompatActivity() {
     private fun updateSpendingDataToDB(transportSpendingSum : Double ,homeSpendingSum : Double,junkSpendingSum : Double ,entertainmentSpendingSum : Double ,housingSpendingSum : Double ,giftsSpendingSum : Double, totalSpending : List<Spending>)  {
         Toast.makeText(applicationContext,"Clicked !", Toast.LENGTH_LONG).show()
         if(inputCheck(transportSpendingSum,homeSpendingSum,junkSpendingSum,entertainmentSpendingSum,housingSpendingSum,giftsSpendingSum)){
-            val spendingCat1 = Spending(totalSpending[0].id, totalSpending[0].category, transportSpendingSum)
-            val spendingCat2 = Spending(totalSpending[1].id, totalSpending[1].category, homeSpendingSum, )
-            val spendingCat3 = Spending(totalSpending[2].id, totalSpending[2].category, junkSpendingSum, )
-            val spendingCat4 = Spending(totalSpending[3].id, totalSpending[3].category, entertainmentSpendingSum, )
-            val spendingCat5 = Spending(totalSpending[4].id, totalSpending[4].category, housingSpendingSum, )
-            val spendingCat6 = Spending(totalSpending[5].id, totalSpending[5].category, giftsSpendingSum, )
+            val spendingCat1 = Spending(totalSpending[0].id, totalSpending[0].category, totalSpending[0].totalSpending + transportSpendingSum)
+            val spendingCat2 = Spending(totalSpending[1].id, totalSpending[1].category, totalSpending[1].totalSpending+ homeSpendingSum, )
+            val spendingCat3 = Spending(totalSpending[2].id, totalSpending[2].category, totalSpending[2].totalSpending+ junkSpendingSum, )
+            val spendingCat4 = Spending(totalSpending[3].id, totalSpending[3].category, totalSpending[3].totalSpending+entertainmentSpendingSum, )
+            val spendingCat5 = Spending(totalSpending[4].id, totalSpending[4].category, totalSpending[4].totalSpending+housingSpendingSum, )
+            val spendingCat6 = Spending(totalSpending[5].id, totalSpending[5].category, totalSpending[5].totalSpending+giftsSpendingSum, )
             // Update Current Spending
             mySpendingViewModel.updateSpending(spendingCat1)
             mySpendingViewModel.updateSpending(spendingCat2)
