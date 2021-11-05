@@ -11,7 +11,13 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.lifecycle.ViewModelProvider
 import com.example.budget_app.database.SpendingViewModel
-
+/**
+ * Maria Barba 1932567
+ * Cathy Tham 1944919
+ * Celine Tran 1938648
+ *
+ * The DisplayAboutInfo class displays information about the creators of the app and the app version.
+ */
 class DisplayAboutInfo : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {

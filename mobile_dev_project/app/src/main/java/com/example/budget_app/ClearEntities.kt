@@ -32,17 +32,18 @@ class ClearEntities : AppCompatActivity() {
         val totalSpending = mySpendingViewModel.getAllValues();
         //take as input the button value and set to a value
         val clearBtn = findViewById<Button>(R.id.clearButton)
-        //when the button is clicked, show confirmation to user
+        //when the button is clicked, update the database to have values of 0 for every category
         clearBtn.setOnClickListener {
                 updateSpendingDataToDB(0.00, 0.00, 0.00, 0.00, 0.00, 0.00)
         }
     }
+    //Inflates the menu
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         val inflater: MenuInflater = menuInflater
         inflater.inflate(R.menu.mymenu, menu)
         return true
     }
-
+    //Changes activities according to the selected page
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         // Handle item selection
         return when (item.itemId) {

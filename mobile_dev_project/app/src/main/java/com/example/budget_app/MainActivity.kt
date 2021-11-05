@@ -9,6 +9,13 @@ import android.view.MenuItem
 import android.view.View
 
 const val ABOUT_INFO = "com.example.budget_app.INFO"
+/**
+ * Maria Barba 1932567
+ * Cathy Tham 1944919
+ * Celine Tran 1938648
+ *
+ * The MainActivity contains the main activity of the app.
+ * */
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

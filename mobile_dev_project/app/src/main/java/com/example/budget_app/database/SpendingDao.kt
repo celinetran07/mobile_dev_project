@@ -16,7 +16,7 @@ interface SpendingDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun addSpending(spending: Spending)
 
-    @Query("SELECT * FROM spending_table ORDER BY totalSpending ASC")
+    @Query("SELECT * FROM spending_table")
     fun readAllData() : List<Spending>
     
     @Query("DELETE FROM spending_table")

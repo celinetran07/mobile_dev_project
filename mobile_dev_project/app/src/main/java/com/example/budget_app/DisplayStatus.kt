@@ -10,7 +10,13 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.lifecycle.ViewModelProvider
 import com.example.budget_app.database.SpendingViewModel
-
+/**
+ * Maria Barba 1932567
+ * Cathy Tham 1944919
+ * Celine Tran 1938648
+ *
+ * The DisplayStatus shows all the database values to the user.
+ */
 class DisplayStatus : AppCompatActivity() {
     private lateinit var mySpendingViewModel: SpendingViewModel
     override fun onCreate(savedInstanceState: Bundle?) {
