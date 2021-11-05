@@ -12,6 +12,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContentProviderCompat.requireContext
 import androidx.lifecycle.ViewModelProvider
+import com.example.budget_app.database.Spending
 import com.example.budget_app.database.SpendingViewModel
 
 class ClearEntities : AppCompatActivity() {
@@ -21,13 +22,12 @@ class ClearEntities : AppCompatActivity() {
         mySpendingViewModel = ViewModelProvider(this).get(SpendingViewModel::class.java)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_clear_entities)
-
-
+        val totalSpending = mySpendingViewModel.getAllValues();
         //take as input the button value and set to a value
         val clearBtn = findViewById<Button>(R.id.clearButton)
         //when the button is clicked, show confirmation to user
         clearBtn.setOnClickListener {
-            deleteSpendings();
+                updateSpendingDataToDB(0.00, 0.00, 0.00, 0.00, 0.00, 0.00)
         }
     }
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -90,9 +90,41 @@ class ClearEntities : AppCompatActivity() {
         startActivity(intent)
 
     }
+    private fun updateSpendingDataToDB(transportSpendingSum : Double ,homeSpendingSum : Double,junkSpendingSum : Double ,entertainmentSpendingSum : Double ,housingSpendingSum : Double ,giftsSpendingSum : Double)  {
+        Toast.makeText(applicationContext,"Clicked !", Toast.LENGTH_LONG).show()
+        if(inputCheck(transportSpendingSum,homeSpendingSum,junkSpendingSum,entertainmentSpendingSum,housingSpendingSum,giftsSpendingSum)){
+            // Create Spending obj
+            val spendingCat1 = Spending(0, resources.getString(R.string.category1), transportSpendingSum)
+            val spendingCat2 = Spending(1, resources.getString(R.string.category2), homeSpendingSum)
+            val spendingCat3 = Spending(2, resources.getString(R.string.category3), junkSpendingSum)
+            val spendingCat4 = Spending(3, resources.getString(R.string.category4), entertainmentSpendingSum)
+            val spendingCat5 = Spending(4, resources.getString(R.string.category5), housingSpendingSum)
+            val spendingCat6= Spending(5, resources.getString(R.string.category6), giftsSpendingSum)
+            // Add Data to Database
+            mySpendingViewModel.updateSpending(spendingCat1)
+            mySpendingViewModel.updateSpending(spendingCat2)
+            mySpendingViewModel.updateSpending(spendingCat3)
+            mySpendingViewModel.updateSpending(spendingCat4)
+            mySpendingViewModel.updateSpending(spendingCat5)
+            mySpendingViewModel.updateSpending(spendingCat6)
+            val toastStringCorrect =resources.getString(R.string.correctAdd)
+            Toast.makeText(applicationContext,toastStringCorrect, Toast.LENGTH_LONG).show()
 
-    private fun deleteSpendings() {
-        mySpendingViewModel.deleteAllSpending()
+        }else{
+            val toastStringCorrect =resources.getString(R.string.incorrectAdd)
+            Toast.makeText(applicationContext,toastStringCorrect, Toast.LENGTH_LONG).show()
+        }
+    }
+    private fun inputCheck(transportSpendingSum : Double ,homeSpendingSum : Double,junkSpendingSum : Double ,entertainmentSpendingSum : Double ,housingSpendingSum : Double ,giftsSpendingSum : Double): Boolean{
+        return !(transportSpendingSum.toString().isEmpty() && homeSpendingSum.toString().isEmpty() &&
+                junkSpendingSum.toString().isEmpty() && entertainmentSpendingSum.toString().isEmpty() &&
+                housingSpendingSum.toString().isEmpty() && giftsSpendingSum.toString().isEmpty())
+    }
+
+
+    private fun deleteSpendings(totalSpending:List<Spending>) {
+
+        //mySpendingViewModel.deleteAllSpending()
         //Get the toast error message
         val toastString = resources.getString(R.string.toastMessage)
         //Display the error message with toast

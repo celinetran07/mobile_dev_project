@@ -46,24 +46,23 @@ class AddSpending : AppCompatActivity() {
 
         //when the button is clicked, calls method that adds information to database
         addSpendingBtn.setOnClickListener {
+
+            if(totalSpending.isEmpty()){
+                insertSpendingDataToDB(0.00,0.00,0.00,0.00,0.00,0.00)
+            }
             if (getHomeFoodSpending.text.toString().isNotEmpty() &&
                 getJunkFoodSpending.text.toString().isNotEmpty() &&
                 getEntertainmentSpending.text.toString().isNotEmpty() &&
                 getHousingSpending.text.toString().isNotEmpty() &&
-                getGiftsSpending.text.toString().isNotEmpty()){
-                if(totalSpending.isEmpty()){
-                    insertSpendingDataToDB(0.00,0.00,0.00,0.00,0.00,0.00)
-
-                }else {
-                    val transportSpendingSum = getTransportationSpending.text.toString().toDouble()
-                    val homeSpendingSum = getHomeFoodSpending.text.toString().toDouble()
-                    val junkSpendingSum = getJunkFoodSpending.text.toString().toDouble()
-                    val entertainmentSpendingSum = getEntertainmentSpending.text.toString().toDouble()
-                    val housingSpendingSum = getHousingSpending.text.toString().toDouble()
-                    val giftsSpendingSum = getGiftsSpending.text.toString().toDouble()
-                    updateSpendingDataToDB(transportSpendingSum,homeSpendingSum,junkSpendingSum,entertainmentSpendingSum,housingSpendingSum,giftsSpendingSum,totalSpending);
+                getGiftsSpending.text.toString().isNotEmpty()) {
+                val transportSpendingSum = getTransportationSpending.text.toString().toDouble()
+                val homeSpendingSum = getHomeFoodSpending.text.toString().toDouble()
+                val junkSpendingSum = getJunkFoodSpending.text.toString().toDouble()
+                val entertainmentSpendingSum = getEntertainmentSpending.text.toString().toDouble()
+                val housingSpendingSum = getHousingSpending.text.toString().toDouble()
+                val giftsSpendingSum = getGiftsSpending.text.toString().toDouble()
+                updateSpendingDataToDB(transportSpendingSum,homeSpendingSum,junkSpendingSum,entertainmentSpendingSum,housingSpendingSum,giftsSpendingSum,totalSpending);
                 }
-        }
     }
 }
 
