@@ -50,49 +50,49 @@ class AddSpending : AppCompatActivity() {
 
             if(totalSpending.isEmpty()){
                 insertSpendingDataToDB(0.00,0.00,0.00,0.00,0.00,0.00)
-            }else{
-                    var categorySpendingIndex = 0
-                    for( editText in editTextList) {
-                        if (editText.text.toString().isNotEmpty()) {
-
-                            var categorySpendingCategory = ""
-                                if(categorySpendingIndex==0) {
-                                    categorySpendingCategory = resources.getString(R.string.category1)
-                                }
-                                else if(categorySpendingIndex==1){
-                                    categorySpendingCategory=resources.getString(R.string.category2)
-                                }
-                                else if(categorySpendingIndex==3){
-                                    categorySpendingCategory=resources.getString(R.string.category3)
-                                }
-                                else if(categorySpendingIndex==4) {
-                                    categorySpendingCategory =
-                                        resources.getString(R.string.category4)
-                                }
-                                else if(categorySpendingIndex==5) {
-                                    categorySpendingCategory =
-                                        resources.getString(R.string.category5)
-                                }
-                                else{
-                                    categorySpendingCategory=resources.getString(R.string.category6)
-                                }
-                                val categorySpendingSum = editText.text.toString().toDouble()
-                                val spendingObj = Spending(categorySpendingIndex, categorySpendingCategory, categorySpendingSum)
-                                mySpendingViewModel.updateSpending(spendingObj)
-
-                        }
-                        categorySpendingIndex++
-                }
-//                val transportSpendingSum = getTransportationSpending.text.toString().toDouble()
-//                val homeSpendingSum = getHomeFoodSpending.text.toString().toDouble()
-//                val junkSpendingSum = getJunkFoodSpending.text.toString().toDouble()
-//                val entertainmentSpendingSum = getEntertainmentSpending.text.toString().toDouble()
-//                val housingSpendingSum = getHousingSpending.text.toString().toDouble()
-//                val giftsSpendingSum = getGiftsSpending.text.toString().toDouble()
-//                updateSpendingDataToDB(transportSpendingSum,homeSpendingSum,junkSpendingSum,entertainmentSpendingSum,housingSpendingSum,giftsSpendingSum,totalSpending);
-                }
+            }else {
+//                var categorySpendingIndex = 0
+//                for (category in listCategory){
+//                    for (editText in editTextList) {
+//                        var categorySpendingCategory = ""
+//                        if (editText.text.toString().isNotEmpty()) {
+//                            categorySpendingCategory = category
+//                        }
+//                        categorySpendingIndex += 1
+//                        val categorySpendingSum = editText.text.toString()
+//                            .toDouble() + totalSpending[categorySpendingIndex].totalSpending
+//                        val spendingObj = Spending(
+//                            categorySpendingIndex,
+//                            categorySpendingCategory,
+//                            categorySpendingSum
+//                        )
+//                        mySpendingViewModel.updateSpending(spendingObj)
+//
+//                    }
+//            }
+//                        //categorySpendingIndex++
+//                }
+                val toastStringCorrect = resources.getString(R.string.incorrectAdd)
+                Toast.makeText(applicationContext, toastStringCorrect, Toast.LENGTH_LONG).show()
+                val transportSpendingSum = getTransportationSpending.text.toString().toDouble()
+                val homeSpendingSum = getHomeFoodSpending.text.toString().toDouble()
+                val junkSpendingSum = getJunkFoodSpending.text.toString().toDouble()
+                val entertainmentSpendingSum = getEntertainmentSpending.text.toString().toDouble()
+                val housingSpendingSum = getHousingSpending.text.toString().toDouble()
+                val giftsSpendingSum = getGiftsSpending.text.toString().toDouble()
+                updateSpendingDataToDB(
+                    transportSpendingSum,
+                    homeSpendingSum,
+                    junkSpendingSum,
+                    entertainmentSpendingSum,
+                    housingSpendingSum,
+                    giftsSpendingSum,
+                    totalSpending
+                );
+            }
+            }
     }
-}
+
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         val inflater: MenuInflater = menuInflater
@@ -184,11 +184,11 @@ class AddSpending : AppCompatActivity() {
         Toast.makeText(applicationContext,"Clicked !", Toast.LENGTH_LONG).show()
         if(inputCheck(transportSpendingSum,homeSpendingSum,junkSpendingSum,entertainmentSpendingSum,housingSpendingSum,giftsSpendingSum)){
             val spendingCat1 = Spending(totalSpending[0].id, totalSpending[0].category, totalSpending[0].totalSpending + transportSpendingSum)
-            val spendingCat2 = Spending(totalSpending[1].id, totalSpending[1].category, totalSpending[1].totalSpending+ homeSpendingSum, )
-            val spendingCat3 = Spending(totalSpending[2].id, totalSpending[2].category, totalSpending[2].totalSpending+ junkSpendingSum, )
-            val spendingCat4 = Spending(totalSpending[3].id, totalSpending[3].category, totalSpending[3].totalSpending+entertainmentSpendingSum, )
-            val spendingCat5 = Spending(totalSpending[4].id, totalSpending[4].category, totalSpending[4].totalSpending+housingSpendingSum, )
-            val spendingCat6 = Spending(totalSpending[5].id, totalSpending[5].category, totalSpending[5].totalSpending+giftsSpendingSum, )
+            val spendingCat2 = Spending(totalSpending[1].id, totalSpending[1].category, totalSpending[1].totalSpending+ homeSpendingSum )
+            val spendingCat3 = Spending(totalSpending[2].id, totalSpending[2].category, totalSpending[2].totalSpending+ junkSpendingSum)
+            val spendingCat4 = Spending(totalSpending[3].id, totalSpending[3].category, totalSpending[3].totalSpending+entertainmentSpendingSum)
+            val spendingCat5 = Spending(totalSpending[4].id, totalSpending[4].category, totalSpending[4].totalSpending+housingSpendingSum)
+            val spendingCat6 = Spending(totalSpending[5].id, totalSpending[5].category, totalSpending[5].totalSpending+giftsSpendingSum)
             // Update Current Spending
             mySpendingViewModel.updateSpending(spendingCat1)
             mySpendingViewModel.updateSpending(spendingCat2)

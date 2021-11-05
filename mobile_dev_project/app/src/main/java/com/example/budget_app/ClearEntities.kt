@@ -95,11 +95,17 @@ class ClearEntities : AppCompatActivity() {
         if(inputCheck(transportSpendingSum,homeSpendingSum,junkSpendingSum,entertainmentSpendingSum,housingSpendingSum,giftsSpendingSum)){
             // Create Spending obj
             val spendingCat1 = Spending(0, resources.getString(R.string.category1), transportSpendingSum)
+            println(spendingCat1.totalSpending )
             val spendingCat2 = Spending(1, resources.getString(R.string.category2), homeSpendingSum)
+            println(spendingCat2.totalSpending )
             val spendingCat3 = Spending(2, resources.getString(R.string.category3), junkSpendingSum)
+            println(spendingCat3.totalSpending )
             val spendingCat4 = Spending(3, resources.getString(R.string.category4), entertainmentSpendingSum)
+            println(spendingCat4.totalSpending )
             val spendingCat5 = Spending(4, resources.getString(R.string.category5), housingSpendingSum)
+            println(spendingCat5.totalSpending )
             val spendingCat6= Spending(5, resources.getString(R.string.category6), giftsSpendingSum)
+            println(spendingCat6.totalSpending )
             // Add Data to Database
             mySpendingViewModel.updateSpending(spendingCat1)
             mySpendingViewModel.updateSpending(spendingCat2)
@@ -107,7 +113,8 @@ class ClearEntities : AppCompatActivity() {
             mySpendingViewModel.updateSpending(spendingCat4)
             mySpendingViewModel.updateSpending(spendingCat5)
             mySpendingViewModel.updateSpending(spendingCat6)
-            val toastStringCorrect =resources.getString(R.string.correctAdd)
+
+            val toastStringCorrect =resources.getString(R.string.correctUpdate)
             Toast.makeText(applicationContext,toastStringCorrect, Toast.LENGTH_LONG).show()
 
         }else{
