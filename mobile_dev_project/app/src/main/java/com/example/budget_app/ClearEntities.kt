@@ -15,6 +15,13 @@ import androidx.lifecycle.ViewModelProvider
 import com.example.budget_app.database.Spending
 import com.example.budget_app.database.SpendingViewModel
 
+/**
+ * Maria Barba 1932567
+ * Cathy Tham 1944919
+ * Celine Tran 1938648
+ *
+ * The ClearEntries class allows user to clear all spendings by updating it to 0.
+ */
 class ClearEntities : AppCompatActivity() {
 
     private lateinit var mySpendingViewModel: SpendingViewModel

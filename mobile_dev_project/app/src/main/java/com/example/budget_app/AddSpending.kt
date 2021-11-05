@@ -3,7 +3,6 @@ package com.example.budget_app
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import android.text.TextUtils
 import android.view.Menu
 import android.view.MenuInflater
 import android.view.MenuItem
@@ -11,12 +10,18 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
-import androidx.core.content.ContentProviderCompat.requireContext
 import androidx.lifecycle.ViewModelProvider
 import com.example.budget_app.database.Spending
 import com.example.budget_app.database.SpendingViewModel
 
-
+/**
+ * Maria Barba 1932567
+ * Cathy Tham 1944919
+ * Celine Tran 1938648
+ *
+ * The AddSpending class provides the functionalities to add various spending for its interface.
+ * It also contains the menu to navigate through other pages.
+ */
 class AddSpending : AppCompatActivity() {
     private lateinit var mySpendingViewModel: SpendingViewModel
 
@@ -47,7 +52,7 @@ class AddSpending : AppCompatActivity() {
 
         //when the button is clicked, calls method that adds information to database
         addSpendingBtn.setOnClickListener {
-
+            //checks if there are any spending. Should be used when app is first opened.
             if(totalSpending.isEmpty()){
                 insertSpendingDataToDB(0.00,0.00,0.00,0.00,0.00,0.00)
             }else {
@@ -72,6 +77,7 @@ class AddSpending : AppCompatActivity() {
 //            }
 //                        //categorySpendingIndex++
 //                }
+                //If it is not empty, get the user input and call updateSpendingDataToDB to add data to db.
                 val toastStringCorrect = resources.getString(R.string.incorrectAdd)
                 Toast.makeText(applicationContext, toastStringCorrect, Toast.LENGTH_LONG).show()
                 val transportSpendingSum = getTransportationSpending.text.toString().toDouble()
@@ -90,16 +96,16 @@ class AddSpending : AppCompatActivity() {
                     totalSpending
                 );
             }
-            }
+        }
     }
 
-
+    //Allows use of the menu button. When clicked, it is inflated.
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         val inflater: MenuInflater = menuInflater
         inflater.inflate(R.menu.mymenu, menu)
         return true
     }
-
+    //Handles navigation to the different pages on the application by calling their methods
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         // Handle item selection
         return when (item.itemId) {
@@ -127,6 +133,7 @@ class AddSpending : AppCompatActivity() {
         }
     }
 
+    //Allows navigation to the about page
     private fun displayAbout() {
         // Do something in response to clicking menu option
         val intent = Intent(this, DisplayAboutInfo::class.java).apply{}
@@ -134,13 +141,14 @@ class AddSpending : AppCompatActivity() {
 
     }
 
+    //Allows navigation to the add spending page.
     private fun addSpending() {
         // Do something in response to clicking menu option
         val intent = Intent(this, AddSpending::class.java).apply{}
         startActivity(intent)
 
     }
-
+    //Allows navigation to the clear entries page.
     private fun clearEntries() {
         // Do something in response to clicking menu option
         val intent = Intent(this, ClearEntities::class.java).apply{}
@@ -148,12 +156,14 @@ class AddSpending : AppCompatActivity() {
 
     }
 
+    //Allows navigation to the display status page.
     private fun displayStatus() {
         // Do something in response to clicking menu option
         val intent = Intent(this, DisplayStatus::class.java).apply{}
         startActivity(intent)
 
     }
+    //Method to insert data to the database. Is is only called when it is empty.
     private fun insertSpendingDataToDB(transportSpendingSum : Double ,homeSpendingSum : Double,junkSpendingSum : Double ,entertainmentSpendingSum : Double ,housingSpendingSum : Double ,giftsSpendingSum : Double)  {
         Toast.makeText(applicationContext,"Clicked !", Toast.LENGTH_LONG).show()
         if(inputCheck(transportSpendingSum,homeSpendingSum,junkSpendingSum,entertainmentSpendingSum,housingSpendingSum,giftsSpendingSum)){
@@ -179,7 +189,7 @@ class AddSpending : AppCompatActivity() {
             Toast.makeText(applicationContext,toastStringCorrect, Toast.LENGTH_LONG).show()
         }
     }
-
+    //Method that updates the database each time the user enters new data.
     private fun updateSpendingDataToDB(transportSpendingSum : Double ,homeSpendingSum : Double,junkSpendingSum : Double ,entertainmentSpendingSum : Double ,housingSpendingSum : Double ,giftsSpendingSum : Double, totalSpending : List<Spending>)  {
         Toast.makeText(applicationContext,"Clicked !", Toast.LENGTH_LONG).show()
         if(inputCheck(transportSpendingSum,homeSpendingSum,junkSpendingSum,entertainmentSpendingSum,housingSpendingSum,giftsSpendingSum)){
@@ -204,6 +214,7 @@ class AddSpending : AppCompatActivity() {
             Toast.makeText(applicationContext,toastStringCorrect, Toast.LENGTH_LONG).show()
         }
     }
+    //Method checks if the inputs are empty before entering into db.
     private fun inputCheck(transportSpendingSum : Double ,homeSpendingSum : Double,junkSpendingSum : Double ,entertainmentSpendingSum : Double ,housingSpendingSum : Double ,giftsSpendingSum : Double): Boolean{
         return !(transportSpendingSum.toString().isEmpty() && homeSpendingSum.toString().isEmpty() &&
                 junkSpendingSum.toString().isEmpty() && entertainmentSpendingSum.toString().isEmpty() &&

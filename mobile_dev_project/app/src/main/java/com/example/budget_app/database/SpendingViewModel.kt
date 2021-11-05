@@ -6,7 +6,14 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-
+/**
+ * Maria Barba 1932567
+ * Cathy Tham 1944919
+ * Celine Tran 1938648
+ *
+ * The SpendingViewModel is the view model for the spending application.
+ * It contains references for all views that are changed, interacts with the database.
+ */
 class SpendingViewModel(application : Application) : AndroidViewModel(application){
 
 
@@ -17,6 +24,7 @@ class SpendingViewModel(application : Application) : AndroidViewModel(applicatio
         repository = SpendingRepository(spendingDao)
 
     }
+
     fun addSpending(user: Spending){
         viewModelScope.launch(Dispatchers.IO) {
             repository.addSpending(user)
