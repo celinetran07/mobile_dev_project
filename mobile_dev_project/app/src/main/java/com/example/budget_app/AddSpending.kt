@@ -38,7 +38,8 @@ class AddSpending : AppCompatActivity() {
         val getHousingSpending = findViewById<EditText>(R.id.categoryFiveEditText)
         //get the value of the user input for category one, gifts
         val getGiftsSpending = findViewById<EditText>(R.id.categorySixEditText)
-
+        val editTextList = listOf<EditText>(getTransportationSpending,getHomeFoodSpending,getJunkFoodSpending,getEntertainmentSpending,getHousingSpending,getGiftsSpending)
+        val listCategory= listOf<String>(R.string.category1.toString(),R.string.category2.toString(),R.string.category3.toString(),R.string.category4.toString(),R.string.category5.toString(),R.string.category6.toString())
         //take as input the button value and set to a value
         val addSpendingBtn = findViewById<Button>(R.id.addSpendingButton)
 
@@ -49,19 +50,46 @@ class AddSpending : AppCompatActivity() {
 
             if(totalSpending.isEmpty()){
                 insertSpendingDataToDB(0.00,0.00,0.00,0.00,0.00,0.00)
-            }
-            if (getHomeFoodSpending.text.toString().isNotEmpty() &&
-                getJunkFoodSpending.text.toString().isNotEmpty() &&
-                getEntertainmentSpending.text.toString().isNotEmpty() &&
-                getHousingSpending.text.toString().isNotEmpty() &&
-                getGiftsSpending.text.toString().isNotEmpty()) {
-                val transportSpendingSum = getTransportationSpending.text.toString().toDouble()
-                val homeSpendingSum = getHomeFoodSpending.text.toString().toDouble()
-                val junkSpendingSum = getJunkFoodSpending.text.toString().toDouble()
-                val entertainmentSpendingSum = getEntertainmentSpending.text.toString().toDouble()
-                val housingSpendingSum = getHousingSpending.text.toString().toDouble()
-                val giftsSpendingSum = getGiftsSpending.text.toString().toDouble()
-                updateSpendingDataToDB(transportSpendingSum,homeSpendingSum,junkSpendingSum,entertainmentSpendingSum,housingSpendingSum,giftsSpendingSum,totalSpending);
+            }else{
+                    var categorySpendingIndex = 0
+                    for( editText in editTextList) {
+                        if (editText.text.toString().isNotEmpty()) {
+
+                            var categorySpendingCategory = ""
+                                if(categorySpendingIndex==0) {
+                                    categorySpendingCategory = resources.getString(R.string.category1)
+                                }
+                                else if(categorySpendingIndex==1){
+                                    categorySpendingCategory=resources.getString(R.string.category2)
+                                }
+                                else if(categorySpendingIndex==3){
+                                    categorySpendingCategory=resources.getString(R.string.category3)
+                                }
+                                else if(categorySpendingIndex==4) {
+                                    categorySpendingCategory =
+                                        resources.getString(R.string.category4)
+                                }
+                                else if(categorySpendingIndex==5) {
+                                    categorySpendingCategory =
+                                        resources.getString(R.string.category5)
+                                }
+                                else{
+                                    categorySpendingCategory=resources.getString(R.string.category6)
+                                }
+                                val categorySpendingSum = editText.text.toString().toDouble()
+                                val spendingObj = Spending(categorySpendingIndex, categorySpendingCategory, categorySpendingSum)
+                                mySpendingViewModel.updateSpending(spendingObj)
+
+                        }
+                        categorySpendingIndex++
+                }
+//                val transportSpendingSum = getTransportationSpending.text.toString().toDouble()
+//                val homeSpendingSum = getHomeFoodSpending.text.toString().toDouble()
+//                val junkSpendingSum = getJunkFoodSpending.text.toString().toDouble()
+//                val entertainmentSpendingSum = getEntertainmentSpending.text.toString().toDouble()
+//                val housingSpendingSum = getHousingSpending.text.toString().toDouble()
+//                val giftsSpendingSum = getGiftsSpending.text.toString().toDouble()
+//                updateSpendingDataToDB(transportSpendingSum,homeSpendingSum,junkSpendingSum,entertainmentSpendingSum,housingSpendingSum,giftsSpendingSum,totalSpending);
                 }
     }
 }
