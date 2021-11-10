@@ -24,4 +24,8 @@
     <string name="correctAdd"> Data added successfully !</string>
     <string name="correctUpdate"> Data updated successfully !</string>
     <string name="incorrectAdd">Data not added successfully !</string>
+    <string name="pieChart">Pie Chart</string>
+    <string name="about">About</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>
