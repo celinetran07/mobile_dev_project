@@ -7,8 +7,6 @@ import android.view.Menu
 import android.view.MenuInflater
 import android.view.MenuItem
 import android.view.View
-import androidx.fragment.app.Fragment
-import com.example.budget_app.databinding.ActivityMainBinding
 
 const val ABOUT_INFO = "com.example.budget_app.INFO"
 /**
@@ -20,28 +18,10 @@ const val ABOUT_INFO = "com.example.budget_app.INFO"
  * */
 
 class MainActivity : AppCompatActivity() {
-
-    lateinit var binding : ActivityMainBinding
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = ActivityMainBinding.inflate(layoutInflater)
-        setContentView(binding.root)
-        binding.fragmentBtn1.setOnClickListener(){
-            replaceFragment(PieChartFragment())
-        }
-        binding.fragmentBtn2.setOnClickListener(){
-            replaceFragment(AboutPageFragment())
-        }
+        setContentView(R.layout.activity_main)
     }
-
-    private fun replaceFragment(fragment: Fragment) {
-        val fragmentManager = supportFragmentManager
-        val fragmentTransaction = fragmentManager.beginTransaction()
-        fragmentTransaction.replace(R.id.fragmentContainer,fragment)
-        fragmentTransaction.commit()
-    }
-
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         val inflater: MenuInflater = menuInflater
         inflater.inflate(R.menu.mymenu, menu)
