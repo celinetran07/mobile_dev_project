@@ -55,12 +55,29 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setPieFragmentCategories() {
+          //Get all spendings
+          mySpendingViewModel = ViewModelProvider(this).get(SpendingViewModel::class.java)
+          val totalSpending = mySpendingViewModel.getAllValues();
+          //Get each category using id
           val giftsProg = findViewById<ProgressBar>(R.id.stats_gifts)
           val housingProg = findViewById<ProgressBar>(R.id.stats_housing)
           val entertainmentProg = findViewById<ProgressBar>(R.id.stats_entertainment)
           val junkProg = findViewById<ProgressBar>(R.id.stats_junkfood)
           val homeProg = findViewById<ProgressBar>(R.id.stats_homefood)
-          val transprtationProg = findViewById<ProgressBar>(R.id.stats_transportation)
+          val transportationProg = findViewById<ProgressBar>(R.id.stats_transportation)
+          val progList = listOf<ProgressBar>(giftsProg,housingProg,entertainmentProg,junkProg,homeProg,transportationProg)
+          // Get the spending for each category
+          val categorySpendings = listOf<Double>(totalSpending[5].totalSpending,totalSpending[4].totalSpending,totalSpending[3].totalSpending,totalSpending[2].totalSpending,totalSpending[1].totalSpending,totalSpending[0].totalSpending)
+          val spendingsTotal = totalSpending[5].totalSpending+totalSpending[4].totalSpending+totalSpending[3].totalSpending+totalSpending[2].totalSpending+totalSpending[1].totalSpending+totalSpending[0].totalSpending
+          var indx = 0
+          for(progCategory in progList){
+              var percentageValue=CalculatePercentageProgress(totalSpending[indx].totalSpending,spendingsTotal)
+              progCategory.progress=percentageValue
+              indx++
+          }
+        //Set values for each category
+
+
 
     }
 
