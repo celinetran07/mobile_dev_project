@@ -33,7 +33,8 @@ class MainActivity : AppCompatActivity() {
 //        print(densityScreen)
 
         val  tabletSize = resources.getBoolean(R.bool.isTablet)
-        if(!tabletSize) {
+        val  screenOrientation  = resources.getBoolean(R.bool.isLandscape)
+        if(!tabletSize && !screenOrientation) {
             binding = ActivityMainBinding.inflate(layoutInflater)
             setContentView(binding.root)
 
