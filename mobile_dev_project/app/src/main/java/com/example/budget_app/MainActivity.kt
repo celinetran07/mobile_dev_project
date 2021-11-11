@@ -10,6 +10,10 @@ import android.view.View
 import com.example.budget_app.databinding.ActivityMainBinding
 import android.util.DisplayMetrics
 import androidx.fragment.app.Fragment
+import com.anychart.AnyChart
+import com.anychart.AnyChartView
+import com.anychart.chart.common.dataentry.DataEntry
+import com.anychart.charts.Pie
 
 
 const val ABOUT_INFO = "com.example.budget_app.INFO"
@@ -24,12 +28,18 @@ const val ABOUT_INFO = "com.example.budget_app.INFO"
 class MainActivity : AppCompatActivity() {
 
      lateinit var binding : ActivityMainBinding
+     var anychartView: AnyChartView? = null
+    String [] months = {"Jan", "Feb", "Mar"};
+    int[] earnings = (500, 800, 2000};
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         val  tabletSize = resources.getBoolean(R.bool.isTablet)
         val  screenOrientation  = resources.getBoolean(R.bool.isLandscape)
+        anychartView =  findViewById<AnyChartView>(R.id.any_chart_view)
+        setupPiechart();
+
         if(!tabletSize && !screenOrientation) {
             binding = ActivityMainBinding.inflate(layoutInflater)
             setContentView(binding.root)
@@ -45,6 +55,15 @@ class MainActivity : AppCompatActivity() {
             setContentView(R.layout.activity_main)
         }
 
+    }
+
+    private fun setupPiechart() {
+        val pie = AnyChart.pie();
+        List<DataEntry> dataEntries = new ArrayList<> () ;
+        for (int i = 0; i < months.length; i++) {
+            dataEntries. add (new ValueDataEntry (months [i], earnings (i]));
+            pie.data (dataEntries);
+            anyChartView.setChart (pie);
     }
 
     private fun replaceFragment(fragment : Fragment) {
