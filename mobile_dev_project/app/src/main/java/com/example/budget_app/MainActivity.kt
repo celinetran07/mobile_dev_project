@@ -72,13 +72,20 @@ class MainActivity : AppCompatActivity() {
           var indx = 0
           for(progCategory in progList){
               var percentageValue=CalculatePercentageProgress(totalSpending[indx].totalSpending,spendingsTotal)
-              progCategory.progress=percentageValue
+              if(indx!=0){
+                  var lastProgVal=CalculatePercentageProgress(totalSpending[indx-1].totalSpending,spendingsTotal)
+                  progCategory.progress=percentageValue+lastProgVal
+              }else{
+                  progCategory.progress=percentageValue
+              }
               indx++
           }
         //Set values for each category
+    }
 
-
-
+    private fun CalculatePercentageProgress(progSpending: Double, spendingsTotal: Double): Int {
+      val percentageForHundred = (progSpending.toInt()/spendingsTotal.toInt())*100
+        return percentageForHundred
     }
 
     private fun replaceFragment(fragment : Fragment) {
