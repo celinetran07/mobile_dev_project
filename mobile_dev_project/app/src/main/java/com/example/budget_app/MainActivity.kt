@@ -11,11 +11,6 @@ import com.example.budget_app.databinding.ActivityMainBinding
 import android.util.DisplayMetrics
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
-import com.anychart.AnyChart
-import com.anychart.AnyChartView
-import com.anychart.chart.common.dataentry.DataEntry
-import com.anychart.chart.common.dataentry.ValueDataEntry
-import com.anychart.charts.Pie
 import com.example.budget_app.database.SpendingViewModel
 
 
@@ -31,7 +26,6 @@ const val ABOUT_INFO = "com.example.budget_app.INFO"
 class MainActivity : AppCompatActivity() {
 
      private lateinit var binding : ActivityMainBinding
-     private var anychartView: AnyChartView = findViewById<AnyChartView>(R.id.any_chart_view)
      private lateinit var mySpendingViewModel: SpendingViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -40,7 +34,6 @@ class MainActivity : AppCompatActivity() {
         val  tabletSize = resources.getBoolean(R.bool.isTablet)
         val  screenOrientation  = resources.getBoolean(R.bool.isLandscape)
 
-        setupPiechart();
 
         if(!tabletSize && !screenOrientation) {
             binding = ActivityMainBinding.inflate(layoutInflater)
@@ -57,25 +50,6 @@ class MainActivity : AppCompatActivity() {
             setContentView(R.layout.activity_main)
         }
 
-    }
-
-    private fun setupPiechart() {
-        mySpendingViewModel = ViewModelProvider(this).get(SpendingViewModel::class.java)
-        val totalSpending = mySpendingViewModel.getAllValues();
-        //anychartView =  findViewById<AnyChartView>(R.id.any_chart_view)
-        val dataEntries = mutableListOf<DataEntry>()
-
-
-        val pie = AnyChart.pie();
-        var categorySpendingIndex = 0
-        for (spending in totalSpending) {
-            val value = ValueDataEntry(totalSpending[categorySpendingIndex].category,totalSpending[categorySpendingIndex].totalSpending)
-            dataEntries.add(value)
-
-            categorySpendingIndex += 1
-        }
-        pie.data (dataEntries);
-        anychartView.setChart(pie);
     }
 
     private fun replaceFragment(fragment : Fragment) {
