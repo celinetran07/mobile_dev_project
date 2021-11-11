@@ -7,6 +7,10 @@ import android.view.Menu
 import android.view.MenuInflater
 import android.view.MenuItem
 import android.view.View
+import com.example.budget_app.databinding.ActivityMainBinding
+import android.util.DisplayMetrics
+import androidx.fragment.app.Fragment
+
 
 const val ABOUT_INFO = "com.example.budget_app.INFO"
 /**
@@ -18,10 +22,41 @@ const val ABOUT_INFO = "com.example.budget_app.INFO"
  * */
 
 class MainActivity : AppCompatActivity() {
+
+     lateinit var binding : ActivityMainBinding
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
+//        val displayMetrics = DisplayMetrics()
+//        windowManager.defaultDisplay.getMetrics(displayMetrics)
+//        val densityScreen = displayMetrics.density
+//        print(densityScreen)
+
+        val  tabletSize = resources.getBoolean(R.bool.isTablet)
+        if(!tabletSize) {
+            binding = ActivityMainBinding.inflate(layoutInflater)
+            setContentView(binding.root)
+
+            binding.PieChartButton!!.setOnClickListener {
+                replaceFragment(PieChartFragment())
+            }
+
+            binding.aboutButton!!.setOnClickListener {
+                replaceFragment(AboutFragment())
+            }
+        }else{
+            setContentView(R.layout.activity_main)
+        }
+
     }
+
+    private fun replaceFragment(fragment : Fragment) {
+        val fragmentManager = supportFragmentManager
+        val fragmentTransaction = fragmentManager.beginTransaction()
+        fragmentTransaction.replace(R.id.fragmentContainer,fragment)
+        fragmentTransaction.commit()
+    }
+
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         val inflater: MenuInflater = menuInflater
         inflater.inflate(R.menu.mymenu, menu)
