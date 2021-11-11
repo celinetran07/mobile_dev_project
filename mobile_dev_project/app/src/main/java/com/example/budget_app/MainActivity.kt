@@ -9,6 +9,8 @@ import android.view.MenuItem
 import android.view.View
 import com.example.budget_app.databinding.ActivityMainBinding
 import android.util.DisplayMetrics
+import android.widget.EditText
+import android.widget.ProgressBar
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import com.example.budget_app.database.SpendingViewModel
@@ -49,6 +51,16 @@ class MainActivity : AppCompatActivity() {
         }else{
             setContentView(R.layout.activity_main)
         }
+
+    }
+
+    private fun setPieFragmentCategories() {
+          val giftsProg = findViewById<ProgressBar>(R.id.stats_gifts)
+          val housingProg = findViewById<ProgressBar>(R.id.stats_housing)
+          val entertainmentProg = findViewById<ProgressBar>(R.id.stats_entertainment)
+          val junkProg = findViewById<ProgressBar>(R.id.stats_junkfood)
+          val homeProg = findViewById<ProgressBar>(R.id.stats_homefood)
+          val transprtationProg = findViewById<ProgressBar>(R.id.stats_transportation)
 
     }
 
