@@ -27,10 +27,6 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-//        val displayMetrics = DisplayMetrics()
-//        windowManager.defaultDisplay.getMetrics(displayMetrics)
-//        val densityScreen = displayMetrics.density
-//        print(densityScreen)
 
         val  tabletSize = resources.getBoolean(R.bool.isTablet)
         val  screenOrientation  = resources.getBoolean(R.bool.isLandscape)
