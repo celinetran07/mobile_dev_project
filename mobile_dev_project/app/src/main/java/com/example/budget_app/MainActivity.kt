@@ -10,10 +10,13 @@ import android.view.View
 import com.example.budget_app.databinding.ActivityMainBinding
 import android.util.DisplayMetrics
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.ViewModelProvider
 import com.anychart.AnyChart
 import com.anychart.AnyChartView
 import com.anychart.chart.common.dataentry.DataEntry
+import com.anychart.chart.common.dataentry.ValueDataEntry
 import com.anychart.charts.Pie
+import com.example.budget_app.database.SpendingViewModel
 
 
 const val ABOUT_INFO = "com.example.budget_app.INFO"
@@ -27,17 +30,16 @@ const val ABOUT_INFO = "com.example.budget_app.INFO"
 
 class MainActivity : AppCompatActivity() {
 
-     lateinit var binding : ActivityMainBinding
-     var anychartView: AnyChartView? = null
-    String [] months = {"Jan", "Feb", "Mar"};
-    int[] earnings = (500, 800, 2000};
+     private lateinit var binding : ActivityMainBinding
+     private var anychartView: AnyChartView = findViewById<AnyChartView>(R.id.any_chart_view)
+     private lateinit var mySpendingViewModel: SpendingViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         val  tabletSize = resources.getBoolean(R.bool.isTablet)
         val  screenOrientation  = resources.getBoolean(R.bool.isLandscape)
-        anychartView =  findViewById<AnyChartView>(R.id.any_chart_view)
+
         setupPiechart();
 
         if(!tabletSize && !screenOrientation) {
@@ -58,12 +60,22 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setupPiechart() {
+        mySpendingViewModel = ViewModelProvider(this).get(SpendingViewModel::class.java)
+        val totalSpending = mySpendingViewModel.getAllValues();
+        //anychartView =  findViewById<AnyChartView>(R.id.any_chart_view)
+        val dataEntries = mutableListOf<DataEntry>()
+
+
         val pie = AnyChart.pie();
-        List<DataEntry> dataEntries = new ArrayList<> () ;
-        for (int i = 0; i < months.length; i++) {
-            dataEntries. add (new ValueDataEntry (months [i], earnings (i]));
-            pie.data (dataEntries);
-            anyChartView.setChart (pie);
+        var categorySpendingIndex = 0
+        for (spending in totalSpending) {
+            val value = ValueDataEntry(totalSpending[categorySpendingIndex].category,totalSpending[categorySpendingIndex].totalSpending)
+            dataEntries.add(value)
+
+            categorySpendingIndex += 1
+        }
+        pie.data (dataEntries);
+        anychartView.setChart(pie);
     }
 
     private fun replaceFragment(fragment : Fragment) {
