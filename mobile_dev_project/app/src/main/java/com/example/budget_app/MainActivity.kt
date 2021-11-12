@@ -91,24 +91,55 @@ class MainActivity : AppCompatActivity() {
           for(progCategory in progList){
               var percentageValue=CalculatePercentageProgress(totalSpending[indx].totalSpending,spendingsTotal)
               println("percentageValue "+percentageValue)
+              var lastProgVal=0
+              var totalVal=0
               if(indx!=0){
-                  var lastProgVal=CalculatePercentageProgress(totalSpending[indx-1].totalSpending,spendingsTotal)
-                  println("lastProgVal "+lastProgVal)
-                  progCategory.progress=percentageValue+lastProgVal
+
+//                  if(indx==1){
+//                      lastProgVal=CalculatePercentageProgress(totalSpending[0].totalSpending,spendingsTotal)
+//                      var total = percentageValue+lastProgVal
+//                      println("total "+total)
+//                      progCategory.progress=percentageValue+lastProgVal
+//                      totalVal+=percentageValue+lastProgVal
+//                  }
+//                  if(indx==2){
+//                      lastProgVal=CalculatePercentageProgress(totalSpending[1].totalSpending,spendingsTotal)
+//                      var total = percentageValue+lastProgVal
+//                      println("total "+total)
+//                      progCategory.progress=percentageValue+lastProgVal
+//                  }
+//                  if(indx==3){
+//                      lastProgVal=CalculatePercentageProgress(totalSpending[2].totalSpending,spendingsTotal)
+//                      var total = percentageValue+lastProgVal
+//                      println("total "+total)
+//                      progCategory.progress=percentageValue+lastProgVal
+//                  }
+//                  if(indx==4){
+//                      lastProgVal=CalculatePercentageProgress(totalSpending[3].totalSpending,spendingsTotal)
+//                      var total = percentageValue+lastProgVal
+//                      println("total "+total)
+//                      progCategory.progress=percentageValue+lastProgVal
+//                  }
+                  lastProgVal=CalculatePercentageProgress(totalSpending[indx-1].totalSpending,spendingsTotal)
+                  progCategory.progress=percentageValue+totalVal
+                  //totalVal+=percentageValue
+                  println("totalVal "+totalVal + " for" +totalSpending[indx].category)
               }else{
                   progCategory.progress=percentageValue
+                  //totalVal+=percentageValue
+                  println("totalVal "+totalVal + " for" +totalSpending[indx].category)
               }
-              println("indx "+indx)
+              totalVal+=percentageValue
               indx++
           }
         //Set values for each category
     }
 
     private fun CalculatePercentageProgress(progSpending: Double, spendingsTotal: Double): Int {
-        println("progSpending "+progSpending)
-        println("spendingsTotal "+spendingsTotal)
+        //println("progSpending "+progSpending)
+        //println("spendingsTotal "+spendingsTotal)
       val percentageForHundred = (progSpending/spendingsTotal)*100
-        println("intPer "+ percentageForHundred.toInt())
+
         return percentageForHundred.toInt()
     }
 
