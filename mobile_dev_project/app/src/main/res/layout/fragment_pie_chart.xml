@@ -125,7 +125,7 @@
             android:layout_height="300dp"
             android:indeterminate="false"
             android:max="100"
-            android:progress="5"
+            android:progress="0"
             android:progressDrawable="@drawable/stats_progress_gifts"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"

@@ -59,10 +59,8 @@ class MainActivity : AppCompatActivity() {
         }
         binding.checkFragmentBtn!!.setOnClickListener {
             val currentFragment = supportFragmentManager.findFragmentById(R.id.fragmentContainer)
-            if (currentFragment != null) {
-
-            }
-            if(currentFragment?.id==2131230938){
+//            if(currentFragment?.id==2131230938){
+            if(currentFragment is PieChartFragment){
                 setPieFragmentCategories();
             }
         }
@@ -86,35 +84,57 @@ class MainActivity : AppCompatActivity() {
            val transportationProg = findViewById<ProgressBar>(R.id.stats_transportation)
            val spendingView = findViewById<TextView>(R.id.totalOfSpending)
 
+
            val progList = listOf<ProgressBar>(giftsProg,housingProg,entertainmentProg,junkProg,homeProg,transportationProg)
           // Get the spending for each category
           val categorySpendings = listOf<Double>(totalSpending[5].totalSpending,totalSpending[4].totalSpending,totalSpending[3].totalSpending,totalSpending[2].totalSpending,totalSpending[1].totalSpending,totalSpending[0].totalSpending)
           val spendingsTotal = totalSpending[5].totalSpending+totalSpending[4].totalSpending+totalSpending[3].totalSpending+totalSpending[2].totalSpending+totalSpending[1].totalSpending+totalSpending[0].totalSpending
           spendingView.text = spendingsTotal.toString()
-          var indx = 0
-          for(progCategory in progList){
-              var percentageValue=CalculatePercentageProgress(totalSpending[indx].totalSpending,spendingsTotal)
-              println("percentageValue "+percentageValue)
-              var lastProgVal=0
-              var totalVal=0
-              var goodVal = (((spendingsTotal-totalSpending[indx].totalSpending)/spendingsTotal)*100).toInt()
-              if(indx!=0){
-                  //var goodVal = (((spendingsTotal-totalSpending[indx].totalSpending)/spendingsTotal)*100).toInt()
-                  lastProgVal=CalculatePercentageProgress(totalSpending[indx-1].totalSpending,spendingsTotal)
-                  //progCategory.progress=percentageValue+totalVal
-                  progCategory.progress=goodVal
-                  //totalVal+=percentageValue
-                  println("totalVal "+goodVal + " for" +totalSpending[indx].category)
-              }else{
-                  //progCategory.progress=percentageValue
-                  progCategory.progress=goodVal
-                  //totalVal+=percentageValue
-                  println("totalVal "+goodVal + " for" +totalSpending[indx].category)
-              }
-              totalVal+=percentageValue
-              indx++
-          }
-        //Set values for each category
+
+          val giftsPercentage = CalculatePercentageProgress(totalSpending[5].totalSpending,spendingsTotal)
+          giftsProg.progress=giftsPercentage
+          println("-------- "+totalSpending[5].totalSpending + " T "+ spendingsTotal)
+          println("-------- "+giftsPercentage)
+          val housingPercentage = CalculatePercentageProgress(totalSpending[5].totalSpending+totalSpending[4].totalSpending+1,spendingsTotal)
+          housingProg.progress=housingPercentage
+          println("-------- "+housingPercentage)
+          val entertainmentPercentage =  CalculatePercentageProgress(totalSpending[5].totalSpending+totalSpending[4].totalSpending+totalSpending[3].totalSpending,spendingsTotal)
+          entertainmentProg.progress=entertainmentPercentage
+          println("-------- "+entertainmentPercentage)
+          val junkPercentage =  CalculatePercentageProgress(totalSpending[5].totalSpending+totalSpending[4].totalSpending+totalSpending[3].totalSpending+totalSpending[2].totalSpending+1,spendingsTotal)
+          junkProg.progress=junkPercentage
+          println("-------- "+junkPercentage)
+          val homePercentage =  CalculatePercentageProgress(totalSpending[5].totalSpending+totalSpending[4].totalSpending+totalSpending[3].totalSpending+totalSpending[2].totalSpending+totalSpending[1].totalSpending,spendingsTotal)
+          homeProg.progress=homePercentage
+          println("-------- "+homePercentage)
+          val transportationPercentage =  CalculatePercentageProgress(totalSpending[5].totalSpending+totalSpending[4].totalSpending+totalSpending[3].totalSpending+totalSpending[2].totalSpending+totalSpending[1].totalSpending+totalSpending[0].totalSpending,spendingsTotal)
+          transportationProg.progress=transportationPercentage
+          println("-------- "+transportationPercentage)
+    //
+    //          var indx = 0
+//          for(progCategory in progList){
+//              var percentageValue=CalculatePercentageProgress(totalSpending[indx].totalSpending,spendingsTotal)
+//              println("percentageValue "+percentageValue)
+//              var lastProgVal=0
+//              var totalVal=0
+//              var goodVal = (((spendingsTotal-totalSpending[indx].totalSpending)/spendingsTotal)*100).toInt()
+//              if(indx!=0){
+//                  //var goodVal = (((spendingsTotal-totalSpending[indx].totalSpending)/spendingsTotal)*100).toInt()
+//                  lastProgVal=CalculatePercentageProgress(totalSpending[indx-1].totalSpending,spendingsTotal)
+//                  //progCategory.progress=percentageValue+totalVal
+//                  progCategory.progress=goodVal
+//                  //totalVal+=percentageValue
+//                  println("totalVal "+goodVal + " for" +totalSpending[indx].category)
+//              }else{
+//                  //progCategory.progress=percentageValue
+//                  progCategory.progress=goodVal
+//                  //totalVal+=percentageValue
+//                  println("totalVal "+goodVal + " for" +totalSpending[indx].category)
+//              }
+//              totalVal+=percentageValue
+//              indx++
+//          }
+//        //Set values for each category
     }
 
     private fun CalculatePercentageProgress(progSpending: Double, spendingsTotal: Double): Int {
