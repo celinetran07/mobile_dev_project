@@ -14,6 +14,7 @@ import android.widget.ProgressBar
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import com.example.budget_app.database.SpendingViewModel
+import kotlinx.android.synthetic.main.fragment_pie_chart.*
 
 
 const val ABOUT_INFO = "com.example.budget_app.INFO"
@@ -30,27 +31,43 @@ class MainActivity : AppCompatActivity() {
      private lateinit var binding : ActivityMainBinding
      private lateinit var mySpendingViewModel: SpendingViewModel
 
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         val  tabletSize = resources.getBoolean(R.bool.isTablet)
         val  screenOrientation  = resources.getBoolean(R.bool.isLandscape)
 
-
         if(!tabletSize && !screenOrientation) {
+
             binding = ActivityMainBinding.inflate(layoutInflater)
             setContentView(binding.root)
 
             binding.PieChartButton!!.setOnClickListener {
                 replaceFragment(PieChartFragment())
+
             }
 
             binding.aboutButton!!.setOnClickListener {
                 replaceFragment(AboutFragment())
             }
         }else{
-            setContentView(R.layout.activity_main)
+
+           setContentView(R.layout.activity_main)
+            //print()
         }
+        binding.checkFragmentBtn!!.setOnClickListener {
+            val currentFragment = supportFragmentManager.findFragmentById(R.id.fragmentContainer)
+            if (currentFragment != null) {
+                println(currentFragment.id)
+            }
+            if(currentFragment?.id==2131230938){
+                setPieFragmentCategories();
+            }
+        }
+
+        //setPieFragmentCategories()
+
 
     }
 
@@ -59,27 +76,30 @@ class MainActivity : AppCompatActivity() {
           mySpendingViewModel = ViewModelProvider(this).get(SpendingViewModel::class.java)
           val totalSpending = mySpendingViewModel.getAllValues();
           //Get each category using id
-          val giftsProg = findViewById<ProgressBar>(R.id.stats_gifts)
-          val housingProg = findViewById<ProgressBar>(R.id.stats_housing)
-          val entertainmentProg = findViewById<ProgressBar>(R.id.stats_entertainment)
-          val junkProg = findViewById<ProgressBar>(R.id.stats_junkfood)
-          val homeProg = findViewById<ProgressBar>(R.id.stats_homefood)
-          val transportationProg = findViewById<ProgressBar>(R.id.stats_transportation)
-          val progList = listOf<ProgressBar>(giftsProg,housingProg,entertainmentProg,junkProg,homeProg,transportationProg)
+
+           val giftsProg = findViewById<ProgressBar>(R.id.stats_gifts)
+           val housingProg = findViewById<ProgressBar>(R.id.stats_housing)
+           val entertainmentProg = findViewById<ProgressBar>(R.id.stats_entertainment)
+           val junkProg = findViewById<ProgressBar>(R.id.stats_junkfood)
+           val homeProg = findViewById<ProgressBar>(R.id.stats_homefood)
+           val transportationProg = findViewById<ProgressBar>(R.id.stats_transportation)
+           println(giftsProg.progress)
+          //val progList = listOf<ProgressBar>(giftsProg,housingProg,entertainmentProg,junkProg,homeProg,transportationProg)
           // Get the spending for each category
-          val categorySpendings = listOf<Double>(totalSpending[5].totalSpending,totalSpending[4].totalSpending,totalSpending[3].totalSpending,totalSpending[2].totalSpending,totalSpending[1].totalSpending,totalSpending[0].totalSpending)
-          val spendingsTotal = totalSpending[5].totalSpending+totalSpending[4].totalSpending+totalSpending[3].totalSpending+totalSpending[2].totalSpending+totalSpending[1].totalSpending+totalSpending[0].totalSpending
-          var indx = 0
-          for(progCategory in progList){
-              var percentageValue=CalculatePercentageProgress(totalSpending[indx].totalSpending,spendingsTotal)
-              if(indx!=0){
-                  var lastProgVal=CalculatePercentageProgress(totalSpending[indx-1].totalSpending,spendingsTotal)
-                  progCategory.progress=percentageValue+lastProgVal
-              }else{
-                  progCategory.progress=percentageValue
-              }
-              indx++
-          }
+          //val categorySpendings = listOf<Double>(totalSpending[5].totalSpending,totalSpending[4].totalSpending,totalSpending[3].totalSpending,totalSpending[2].totalSpending,totalSpending[1].totalSpending,totalSpending[0].totalSpending)
+          //val spendingsTotal = totalSpending[5].totalSpending+totalSpending[4].totalSpending+totalSpending[3].totalSpending+totalSpending[2].totalSpending+totalSpending[1].totalSpending+totalSpending[0].totalSpending
+          //var indx = 0
+          //print(giftsProg.progress)
+//          for(progCategory in progList){
+//              var percentageValue=CalculatePercentageProgress(totalSpending[indx].totalSpending,spendingsTotal)
+//              if(indx!=0){
+//                  var lastProgVal=CalculatePercentageProgress(totalSpending[indx-1].totalSpending,spendingsTotal)
+//                  progCategory.progress=percentageValue+lastProgVal
+//              }else{
+//                  progCategory.progress=percentageValue
+//              }
+//              indx++
+//          }
         //Set values for each category
     }
 
