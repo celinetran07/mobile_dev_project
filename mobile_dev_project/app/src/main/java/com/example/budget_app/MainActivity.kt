@@ -11,6 +11,7 @@ import com.example.budget_app.databinding.ActivityMainBinding
 import android.util.DisplayMetrics
 import android.widget.EditText
 import android.widget.ProgressBar
+import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import com.example.budget_app.database.SpendingViewModel
@@ -83,51 +84,32 @@ class MainActivity : AppCompatActivity() {
            val junkProg = findViewById<ProgressBar>(R.id.stats_junkfood)
            val homeProg = findViewById<ProgressBar>(R.id.stats_homefood)
            val transportationProg = findViewById<ProgressBar>(R.id.stats_transportation)
+           val spendingView = findViewById<TextView>(R.id.totalOfSpending)
+
            val progList = listOf<ProgressBar>(giftsProg,housingProg,entertainmentProg,junkProg,homeProg,transportationProg)
           // Get the spending for each category
           val categorySpendings = listOf<Double>(totalSpending[5].totalSpending,totalSpending[4].totalSpending,totalSpending[3].totalSpending,totalSpending[2].totalSpending,totalSpending[1].totalSpending,totalSpending[0].totalSpending)
           val spendingsTotal = totalSpending[5].totalSpending+totalSpending[4].totalSpending+totalSpending[3].totalSpending+totalSpending[2].totalSpending+totalSpending[1].totalSpending+totalSpending[0].totalSpending
+          spendingView.text = spendingsTotal.toString()
           var indx = 0
           for(progCategory in progList){
               var percentageValue=CalculatePercentageProgress(totalSpending[indx].totalSpending,spendingsTotal)
               println("percentageValue "+percentageValue)
               var lastProgVal=0
               var totalVal=0
+              var goodVal = (((spendingsTotal-totalSpending[indx].totalSpending)/spendingsTotal)*100).toInt()
               if(indx!=0){
-
-//                  if(indx==1){
-//                      lastProgVal=CalculatePercentageProgress(totalSpending[0].totalSpending,spendingsTotal)
-//                      var total = percentageValue+lastProgVal
-//                      println("total "+total)
-//                      progCategory.progress=percentageValue+lastProgVal
-//                      totalVal+=percentageValue+lastProgVal
-//                  }
-//                  if(indx==2){
-//                      lastProgVal=CalculatePercentageProgress(totalSpending[1].totalSpending,spendingsTotal)
-//                      var total = percentageValue+lastProgVal
-//                      println("total "+total)
-//                      progCategory.progress=percentageValue+lastProgVal
-//                  }
-//                  if(indx==3){
-//                      lastProgVal=CalculatePercentageProgress(totalSpending[2].totalSpending,spendingsTotal)
-//                      var total = percentageValue+lastProgVal
-//                      println("total "+total)
-//                      progCategory.progress=percentageValue+lastProgVal
-//                  }
-//                  if(indx==4){
-//                      lastProgVal=CalculatePercentageProgress(totalSpending[3].totalSpending,spendingsTotal)
-//                      var total = percentageValue+lastProgVal
-//                      println("total "+total)
-//                      progCategory.progress=percentageValue+lastProgVal
-//                  }
+                  //var goodVal = (((spendingsTotal-totalSpending[indx].totalSpending)/spendingsTotal)*100).toInt()
                   lastProgVal=CalculatePercentageProgress(totalSpending[indx-1].totalSpending,spendingsTotal)
-                  progCategory.progress=percentageValue+totalVal
+                  //progCategory.progress=percentageValue+totalVal
+                  progCategory.progress=goodVal
                   //totalVal+=percentageValue
-                  println("totalVal "+totalVal + " for" +totalSpending[indx].category)
+                  println("totalVal "+goodVal + " for" +totalSpending[indx].category)
               }else{
-                  progCategory.progress=percentageValue
+                  //progCategory.progress=percentageValue
+                  progCategory.progress=goodVal
                   //totalVal+=percentageValue
-                  println("totalVal "+totalVal + " for" +totalSpending[indx].category)
+                  println("totalVal "+goodVal + " for" +totalSpending[indx].category)
               }
               totalVal+=percentageValue
               indx++
