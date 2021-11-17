@@ -51,6 +51,15 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         }else{
+//            binding = ActivityMainBinding.inflate(layoutInflater)
+//            setContentView(binding.root)
+//            replaceFragment(PieChartFragment())
+//            binding.checkFragmentBtn!!.setOnClickListener {
+//                val currentFragment = supportFragmentManager.findFragmentById(R.id.fragmentContainer)
+//                if(currentFragment is PieChartFragment){
+//                    setPieFragmentCategories();
+//                }
+//            }
             setContentView(R.layout.activity_main)
         }
         
