@@ -29,4 +29,14 @@
     <string name="updatePieChart">Update</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+
+    <string-array name="categories_list">
+        <item>Transportation</item>
+        <item>Home Food</item>
+        <item>Junk Food</item>
+        <item>Entertainment</item>
+        <item>Housing</item>
+        <item>Gifts</item>
+    </string-array>
+
 </resources>
