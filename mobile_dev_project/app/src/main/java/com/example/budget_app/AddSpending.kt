@@ -228,8 +228,8 @@ class AddSpending : AppCompatActivity() {
     }
 
     private fun updateDb(categoryNumber: Int,category: String,categorySpendingAmount: Double){
-
-        val spendingCat = Spending(categoryNumber, category, categorySpendingAmount)
+        val totalSpending = mySpendingViewModel.getAllValues();
+        val spendingCat = Spending(categoryNumber, category, totalSpending[categoryNumber].totalSpending + categorySpendingAmount)
         // Update Current Spending
         mySpendingViewModel.updateSpending(spendingCat)
 
