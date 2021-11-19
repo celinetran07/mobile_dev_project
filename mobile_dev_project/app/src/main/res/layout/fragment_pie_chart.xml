@@ -8,6 +8,70 @@
 
     <!-- TODO: Update blank fragment layout -->
     <!-- Title above the chart -->
+
+<!--    <TextView-->
+<!--        android:id="@+id/Category4View"-->
+<!--        android:layout_width="117dp"-->
+<!--        android:layout_height="17dp"-->
+<!--        android:text="@string/category4"-->
+<!--        android:textColor="@color/purple_200"-->
+<!--        app:layout_constraintBottom_toTopOf="@+id/constraintLayout"-->
+<!--        app:layout_constraintEnd_toEndOf="parent"-->
+<!--        app:layout_constraintStart_toStartOf="parent"-->
+<!--        app:layout_constraintTop_toBottomOf="@+id/textView"-->
+<!--        app:layout_constraintVertical_bias="0.882" />-->
+
+<!--    &lt;!&ndash; Doughnut chart starts here &ndash;&gt;-->
+
+<!--    <TextView-->
+<!--        android:id="@+id/category5View"-->
+<!--        android:layout_width="117dp"-->
+<!--        android:layout_height="17dp"-->
+<!--        android:layout_marginBottom="44dp"-->
+<!--        android:text="@string/category5"-->
+<!--        android:textColor="@color/lime"-->
+<!--        app:layout_constraintBottom_toTopOf="@+id/constraintLayout"-->
+<!--        app:layout_constraintEnd_toEndOf="parent"-->
+<!--        app:layout_constraintHorizontal_bias="0.466"-->
+<!--        app:layout_constraintStart_toEndOf="@+id/cat1View"-->
+<!--        app:layout_constraintTop_toTopOf="parent"-->
+<!--        app:layout_constraintVertical_bias="1.0" />-->
+
+<!--    <TextView-->
+<!--        android:id="@+id/category6View"-->
+<!--        android:layout_width="117dp"-->
+<!--        android:layout_height="17dp"-->
+<!--        android:layout_marginTop="264dp"-->
+<!--        android:layout_marginBottom="15dp"-->
+<!--        android:text="@string/category6"-->
+<!--        android:textColor="@color/magenta"-->
+<!--        app:layout_constraintBottom_toTopOf="@+id/constraintLayout"-->
+<!--        app:layout_constraintTop_toTopOf="parent"-->
+<!--        tools:layout_editor_absoluteX="278dp" />-->
+
+<!--    <TextView-->
+<!--        android:id="@+id/Category3View"-->
+<!--        android:layout_width="117dp"-->
+<!--        android:layout_height="17dp"-->
+<!--        android:layout_marginTop="8dp"-->
+<!--        android:layout_marginBottom="10dp"-->
+<!--        android:text="@string/category3"-->
+<!--        android:textColor="@color/orage"-->
+<!--        app:layout_constraintBottom_toTopOf="@+id/constraintLayout"-->
+<!--        app:layout_constraintEnd_toEndOf="parent"-->
+<!--        app:layout_constraintHorizontal_bias="0.054"-->
+<!--        app:layout_constraintStart_toStartOf="parent"-->
+<!--        app:layout_constraintTop_toBottomOf="@+id/category2TextView" />-->
+
+<!--    <TextView-->
+<!--        android:id="@+id/category2TextView"-->
+<!--        android:layout_width="117dp"-->
+<!--        android:layout_height="17dp"-->
+<!--        android:text="@string/category2"-->
+<!--        android:textColor="@color/yellow"-->
+<!--        tools:layout_editor_absoluteX="16dp"-->
+<!--        tools:layout_editor_absoluteY="236dp" />-->
+
     <TextView
         android:id="@+id/textView"
         android:layout_width="wrap_content"
@@ -16,11 +80,10 @@
         android:textSize="18sp"
         app:layout_constraintBottom_toTopOf="@+id/constraintLayout"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintHorizontal_bias="0.502"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- Doughnut chart starts here -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/constraintLayout"
         android:layout_width="wrap_content"
@@ -62,6 +125,7 @@
             app:layout_constraintHorizontal_bias="0.5"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
+
         <ProgressBar
             android:id="@+id/stats_homefood"
             style="?android:attr/progressBarStyleHorizontal"
@@ -76,6 +140,7 @@
             app:layout_constraintHorizontal_bias="0.5"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
+
         <ProgressBar
             android:id="@+id/stats_junkfood"
             style="?android:attr/progressBarStyleHorizontal"
@@ -90,6 +155,7 @@
             app:layout_constraintHorizontal_bias="0.5"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
+
         <ProgressBar
             android:id="@+id/stats_entertainment"
             style="?android:attr/progressBarStyleHorizontal"
@@ -104,6 +170,7 @@
             app:layout_constraintHorizontal_bias="0.5"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
+
         <ProgressBar
             android:id="@+id/stats_housing"
             style="?android:attr/progressBarStyleHorizontal"
@@ -118,6 +185,9 @@
             app:layout_constraintHorizontal_bias="0.5"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- The text that goes in a center of the chart -->
+
         <ProgressBar
             android:id="@+id/stats_gifts"
             style="?android:attr/progressBarStyleHorizontal"
@@ -129,11 +199,11 @@
             android:progressDrawable="@drawable/stats_progress_gifts"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintHorizontal_bias="1.0"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.0" />
 
-        <!-- The text that goes in a center of the chart -->
         <TextView
             android:id="@+id/totalOfSpending"
             android:layout_width="wrap_content"
@@ -146,6 +216,18 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
+
+<!--    <TextView-->
+<!--        android:id="@+id/cat1View"-->
+<!--        android:layout_width="117dp"-->
+<!--        android:layout_height="17dp"-->
+<!--        android:text="@string/category1"-->
+<!--        android:textColor="@color/teal_200"-->
+<!--        app:layout_constraintBottom_toTopOf="@+id/constraintLayout"-->
+<!--        app:layout_constraintEnd_toEndOf="parent"-->
+<!--        app:layout_constraintStart_toStartOf="parent"-->
+<!--        app:layout_constraintTop_toBottomOf="@+id/textView"-->
+<!--        app:layout_constraintVertical_bias="0.638" />-->
     <!-- Doughnut chart ends here -->
 
 
