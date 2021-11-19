@@ -68,8 +68,7 @@ class AddSpending : AppCompatActivity() {
                     //convert user input to double
                     val categorySpendingAmount = getUserSpendingInput.toDouble()
 
-                    updateSpendingDataToDB(
-                        categorySpendingAmount, spinnerCategories.selectedItem.toString(), totalSpending);
+                    updateSpendingDataToDB(categorySpendingAmount, spinnerCategories.selectedItem.toString(), totalSpending);
                 }
 
                 //if user enters nothing, toast?
@@ -150,17 +149,17 @@ class AddSpending : AppCompatActivity() {
     private fun insertSpendingDataToDB(categorySpendingAmount: Double, category: String)  {
         if(inputCheck(categorySpendingAmount)){
             when(category){
-                "Transportation" -> addToDb(0,resources.getString(R.string.category1),categorySpendingAmount)
+                "Transportation" -> updateDb(0,resources.getString(R.string.category1),categorySpendingAmount)
 
-                "Home Food" -> addToDb(1,resources.getString(R.string.category2),categorySpendingAmount)
+                "Home Food" -> updateDb(1,resources.getString(R.string.category2),categorySpendingAmount)
 
-                "Junk Food" -> addToDb(2,resources.getString(R.string.category3),categorySpendingAmount)
+                "Junk Food" -> updateDb(2,resources.getString(R.string.category3),categorySpendingAmount)
 
-                "Entertainment" -> addToDb(3,resources.getString(R.string.category4),categorySpendingAmount)
+                "Entertainment" -> updateDb(3,resources.getString(R.string.category4),categorySpendingAmount)
 
-                "Housing" -> addToDb(4, resources.getString(R.string.category5),categorySpendingAmount)
+                "Housing" -> updateDb(4, resources.getString(R.string.category5),categorySpendingAmount)
 
-                "Gifts" -> addToDb(5, resources.getString(R.string.category6),categorySpendingAmount)
+                "Gifts" -> updateDb(5, resources.getString(R.string.category6),categorySpendingAmount)
             }
 
             val toastStringCorrect =resources.getString(R.string.correctAdd)
@@ -228,13 +227,21 @@ class AddSpending : AppCompatActivity() {
         }
     }
 
-    private fun updateDb(categoryNumber: Int,category: String,categorySpendingAmount: Double, totalSpending : List<Spending>){
+    private fun updateDb(categoryNumber: Int,category: String,categorySpendingAmount: Double){
 
-        val spendingCat = Spending(totalSpending[0].id, totalSpending[0].category, totalSpending[0].totalSpending + transportSpendingSum)
+        val spendingCat = Spending(categoryNumber, category, categorySpendingAmount)
         // Update Current Spending
         mySpendingViewModel.updateSpending(spendingCat)
 
     }
+
+//    private fun addToDb(categoryNumber: Int,category: String,categorySpendingAmount: Double){
+//
+//        val spendingCat = Spending(categoryNumber, category, categorySpendingAmount)
+//        // Update Current Spending
+//        mySpendingViewModel.updateSpending(spendingCat)
+//
+//    }
 
 
     //Method checks if the inputs are empty before entering into db.
