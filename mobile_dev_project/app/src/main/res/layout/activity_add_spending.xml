@@ -62,7 +62,6 @@
         android:id="@+id/textView"
         android:layout_width="147dp"
         android:layout_height="46dp"
-        android:text="display  current amount of category HERE"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

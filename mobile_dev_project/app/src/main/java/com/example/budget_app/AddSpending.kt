@@ -202,6 +202,7 @@ class AddSpending : AppCompatActivity() {
     //Method that updates the database each time the user enters new data.
     private fun updateSpendingDataToDB(categorySpendingAmount: Double, category: String, totalSpending: List<Spending>)  {
         Toast.makeText(applicationContext,"Clicked !", Toast.LENGTH_LONG).show()
+
         if(inputCheck(categorySpendingAmount)){
             when(category){
                 "Transportation" -> updateDb(0,resources.getString(R.string.category1),categorySpendingAmount)
