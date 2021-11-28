@@ -67,9 +67,8 @@ class AddSpending : AppCompatActivity() {
 
                     //convert user input to double
                     val categorySpendingAmount = getUserSpendingInput.toDouble()
-                    println("Amount" + categorySpendingAmount);
                     updateSpendingDataToDB(categorySpendingAmount, spinnerCategories.selectedItem.toString(), totalSpending);
-                    println("Selected category " + spinnerCategories.selectedItem.toString());
+
                 }
 
                 //if user enters nothing, toast?
@@ -206,21 +205,21 @@ class AddSpending : AppCompatActivity() {
 
         if(inputCheck(categorySpendingAmount)){
             if(category == resources.getString(R.string.category1)){
-                updateDb(1,resources.getString(R.string.category1),categorySpendingAmount)
+                updateDb(1,resources.getString(R.string.category1),categorySpendingAmount + totalSpending[1].totalSpending)
             }else if(category == resources.getString(R.string.category2)) {
-                updateDb(2,resources.getString(R.string.category2),categorySpendingAmount)
+                updateDb(2,resources.getString(R.string.category2),categorySpendingAmount + totalSpending[2].totalSpending)
 
             }else if(category == resources.getString(R.string.category3)){
-                updateDb(3,resources.getString(R.string.category3),categorySpendingAmount)
+                updateDb(3,resources.getString(R.string.category3),categorySpendingAmount +  totalSpending[3].totalSpending)
 
             }else if(category == resources.getString(R.string.category4) ){
-                updateDb(4,resources.getString(R.string.category4),categorySpendingAmount)
+                updateDb(4,resources.getString(R.string.category4),categorySpendingAmount + totalSpending[4].totalSpending)
 
             }else if(category == resources.getString(R.string.category5)){
-                updateDb(5,resources.getString(R.string.category5),categorySpendingAmount)
+                updateDb(5,resources.getString(R.string.category5),categorySpendingAmount+ totalSpending[5].totalSpending)
 
             }else{
-                updateDb(6,resources.getString(R.string.category6),categorySpendingAmount)
+                updateDb(6,resources.getString(R.string.category6),categorySpendingAmount + + totalSpending[6].totalSpending)
 
             }
 
@@ -236,8 +235,7 @@ class AddSpending : AppCompatActivity() {
     }
 
     private fun updateDb(categoryNumber: Int,category: String,categorySpendingAmount: Double){
-        val totalSpending = mySpendingViewModel.getAllValues();
-        val spendingCat = Spending(categoryNumber, category, totalSpending[categoryNumber].totalSpending + categorySpendingAmount)
+        val spendingCat = Spending(categoryNumber, category, categorySpendingAmount)
         // Update Current Spending
 
         mySpendingViewModel.updateSpending(spendingCat)
