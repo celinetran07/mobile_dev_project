@@ -25,7 +25,6 @@ class DisplayAboutInfo : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_display_about_info)
-
     }
     /**
      * onCreateOptionsMenu inflates the menu
@@ -68,7 +67,6 @@ class DisplayAboutInfo : AppCompatActivity() {
      * displayAbout passes the DisplayAboutInfo activity through Intent
      */
     private fun displayAbout() {
-        // Do something in response to clicking menu option
         val intent = Intent(this, DisplayAboutInfo::class.java).apply{}
         startActivity(intent)
 
@@ -77,7 +75,6 @@ class DisplayAboutInfo : AppCompatActivity() {
      * addSpending passes the AddSpending activity through Intent
      */
     private fun addSpending() {
-        // Do something in response to clicking menu option
         val intent = Intent(this, AddSpending::class.java).apply{}
         startActivity(intent)
 
@@ -86,7 +83,6 @@ class DisplayAboutInfo : AppCompatActivity() {
      * clearEntries passes the ClearEntities activity through Intent
      */
     private fun clearEntries() {
-        // Do something in response to clicking menu option
         val intent = Intent(this, ClearEntities::class.java).apply{}
         startActivity(intent)
 
@@ -95,10 +91,8 @@ class DisplayAboutInfo : AppCompatActivity() {
      * displayStatus passes the DisplayStatus activity through Intent
      */
     private fun displayStatus() {
-        // Do something in response to clicking menu option
         val intent = Intent(this, DisplayStatus::class.java).apply{}
         startActivity(intent)
-
     }
 
 }

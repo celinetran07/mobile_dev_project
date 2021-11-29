@@ -19,6 +19,9 @@ abstract class SpendingDatabase : RoomDatabase(){
         @Volatile
         private var INSTANCE : SpendingDatabase? = null
 
+        /**
+         * returnDatabase returns a SpendingDatabase
+         */
         fun returnDatabase(context: Context):SpendingDatabase{
             val tempInstance = INSTANCE
             if(tempInstance != null){

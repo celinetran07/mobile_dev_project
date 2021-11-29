@@ -20,26 +20,40 @@ class SpendingViewModel(application : Application) : AndroidViewModel(applicatio
     private val repository: SpendingRepository
 
     init {
+        //Get the database
         val spendingDao = SpendingDatabase.returnDatabase(application).spendingDao()
         repository = SpendingRepository(spendingDao)
-
     }
 
+    /**
+     * addSpending method adds a Spending object to the database
+     */
     fun addSpending(user: Spending){
         viewModelScope.launch(Dispatchers.IO) {
             repository.addSpending(user)
         }
     }
+
+    /**
+     * deleteAllSpending method deletes all spending objects from the databse
+     */
     fun deleteAllSpending(){
         viewModelScope.launch(Dispatchers.IO) {
             repository.deleteAllSpending()
         }
     }
-    //private val readAllData: List<Spending>
+
+    /**
+     * getAllValues method returns all Spending objects from the database
+     */
     fun getAllValues(): List<Spending> {
         val readData = repository.readDataVal;
         return readData;
     }
+
+    /**
+     * updateSpending method updates a spending object in the database
+     */
     fun updateSpending(spending: Spending){
         viewModelScope.launch(Dispatchers.IO) {
             repository.updateSpending(spending)
