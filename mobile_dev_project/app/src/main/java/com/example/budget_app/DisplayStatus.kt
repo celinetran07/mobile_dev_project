@@ -35,12 +35,17 @@ class DisplayStatus : AppCompatActivity() {
 
         // ArrayList of class ItemsViewModel
         val data = ArrayList<ItemsViewModel>()
-
-        // This loop will create 20 Views containing
-        // the image with the count of view
-        for (i in 1..20) {
-            data.add(ItemsViewModel(R.drawable.ic_launcher_background, "Item " + i))
-        }
+        data.add(ItemsViewModel(resources.getString(R.string.category1), totalSpending[0].totalSpending))
+        data.add(ItemsViewModel(resources.getString(R.string.category2), totalSpending[1].totalSpending))
+        data.add(ItemsViewModel(resources.getString(R.string.category3), totalSpending[2].totalSpending))
+        data.add(ItemsViewModel(resources.getString(R.string.category4), totalSpending[3].totalSpending))
+        data.add(ItemsViewModel(resources.getString(R.string.category5), totalSpending[4].totalSpending))
+        data.add(ItemsViewModel(resources.getString(R.string.category6), totalSpending[5].totalSpending))
+//        // This loop will create 20 Views containing
+//        // the image with the count of view
+//        for (i in 1..6) {
+//            data.add(ItemsViewModel(resources.getString(R.string.category1), totalSpending[0].totalSpending))
+//        }
 
         // This will pass the ArrayList to our Adapter
         val adapter = CustomAdapter(data)

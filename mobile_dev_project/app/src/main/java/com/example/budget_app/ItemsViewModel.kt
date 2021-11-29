@@ -1,4 +1,6 @@
 package com.example.budget_app
 
-data class ItemsViewModel(val image: Int, val text: String) {
+import java.util.*
+
+data class ItemsViewModel(val category: String, val spending: Double) {
 }
