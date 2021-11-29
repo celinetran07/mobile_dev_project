@@ -102,17 +102,17 @@ class ClearEntities : AppCompatActivity() {
         Toast.makeText(applicationContext,"Clicked !", Toast.LENGTH_LONG).show()
         if(inputCheck(transportSpendingSum,homeSpendingSum,junkSpendingSum,entertainmentSpendingSum,housingSpendingSum,giftsSpendingSum)){
             // Create Spending obj
-            val spendingCat1 = Spending(0, resources.getString(R.string.category1), transportSpendingSum)
+            val spendingCat1 = Spending(1, resources.getString(R.string.category1), transportSpendingSum)
             println(spendingCat1.totalSpending )
-            val spendingCat2 = Spending(1, resources.getString(R.string.category2), homeSpendingSum)
+            val spendingCat2 = Spending(2, resources.getString(R.string.category2), homeSpendingSum)
             println(spendingCat2.totalSpending )
-            val spendingCat3 = Spending(2, resources.getString(R.string.category3), junkSpendingSum)
+            val spendingCat3 = Spending(3, resources.getString(R.string.category3), junkSpendingSum)
             println(spendingCat3.totalSpending )
-            val spendingCat4 = Spending(3, resources.getString(R.string.category4), entertainmentSpendingSum)
+            val spendingCat4 = Spending(4, resources.getString(R.string.category4), entertainmentSpendingSum)
             println(spendingCat4.totalSpending )
-            val spendingCat5 = Spending(4, resources.getString(R.string.category5), housingSpendingSum)
+            val spendingCat5 = Spending(5, resources.getString(R.string.category5), housingSpendingSum)
             println(spendingCat5.totalSpending )
-            val spendingCat6= Spending(5, resources.getString(R.string.category6), giftsSpendingSum)
+            val spendingCat6= Spending(6, resources.getString(R.string.category6), giftsSpendingSum)
             println(spendingCat6.totalSpending )
             // Add Data to Database
             mySpendingViewModel.updateSpending(spendingCat1)
