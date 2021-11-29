@@ -10,25 +10,36 @@
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/pieChartFrag"
         android:name="com.example.budget_app.PieChartFragment"
-        android:layout_width="752dp"
-        android:layout_height="763dp"
+        android:layout_width="568dp"
+        android:layout_height="585dp"
+        android:layout_marginTop="200dp"
         android:layout_weight="1"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/aboutFrag"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.475"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.068" />
+        app:layout_constraintVertical_bias="0.0" />
 
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/aboutFrag"
         android:name="com.example.budget_app.AboutFragment"
-        android:layout_width="748dp"
-        android:layout_height="779dp"
+        android:layout_width="538dp"
+        android:layout_height="434dp"
+        android:layout_marginBottom="24dp"
         android:layout_weight="2"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.464"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <Button
+        android:id="@+id/checkFragmentBtn"
+        android:layout_width="96dp"
+        android:layout_height="48dp"
+        android:text="@string/updatePieChart"
+        app:layout_constraintBottom_toTopOf="@+id/pieChartFrag"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.921" />
+        app:layout_constraintVertical_bias="0.861" />
 </androidx.constraintlayout.widget.ConstraintLayout>
