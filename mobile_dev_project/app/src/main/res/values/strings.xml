@@ -23,6 +23,7 @@
     <string name="alertNoButton">No</string>
     <string name="correctAdd"> Data added successfully !</string>
     <string name="correctUpdate"> Data updated successfully !</string>
+    <string name="incorrectUpdate">Data not updated successfully !</string>
     <string name="incorrectAdd">Data not added successfully !</string>
     <string name="pieChart">Pie Chart</string>
     <string name="about">About</string>
