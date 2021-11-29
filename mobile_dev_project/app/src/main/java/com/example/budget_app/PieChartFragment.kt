@@ -10,6 +10,7 @@ import  kotlinx.android.synthetic.main.fragment_pie_chart.*
 
 /**
  * A simple [Fragment] subclass.
+ * Used to create the pie chart
  */
 class PieChartFragment : Fragment() {
 

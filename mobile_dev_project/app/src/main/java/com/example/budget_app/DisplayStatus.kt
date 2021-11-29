@@ -22,6 +22,9 @@ import com.example.budget_app.database.SpendingViewModel
 class DisplayStatus : AppCompatActivity() {
 
     private lateinit var mySpendingViewModel: SpendingViewModel
+    /**
+     * onCreate method called when the DisplayStatus is called from the menu
+     */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_display_status)
@@ -50,12 +53,18 @@ class DisplayStatus : AppCompatActivity() {
         recyclerview.adapter = adapter
     }
 
+    /**
+     * onCreateOptionsMenu inflates the menu
+     */
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         val inflater: MenuInflater = menuInflater
         inflater.inflate(R.menu.mymenu, menu)
         return true
     }
 
+    /**
+     * onOptionsItemSelected changes activities according to the selected page
+     */
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         // Handle item selection
         return when (item.itemId) {
@@ -82,28 +91,36 @@ class DisplayStatus : AppCompatActivity() {
             else -> super.onOptionsItemSelected(item)
         }
     }
-
+    /**
+     * displayAbout passes the DisplayAboutInfo activity through Intent
+     */
     private fun displayAbout() {
         // Do something in response to clicking menu option
         val intent = Intent(this, DisplayAboutInfo::class.java).apply{}
         startActivity(intent)
 
     }
-
+    /**
+     * addSpending passes the AddSpending activity through Intent
+     */
     private fun addSpending() {
         // Do something in response to clicking menu option
         val intent = Intent(this, AddSpending::class.java).apply{}
         startActivity(intent)
 
     }
-
+    /**
+     * clearEntries passes the ClearEntities activity through Intent
+     */
     private fun clearEntries() {
         // Do something in response to clicking menu option
         val intent = Intent(this, ClearEntities::class.java).apply{}
         startActivity(intent)
 
     }
-
+    /**
+     * displayStatus passes the DisplayStatus activity through Intent
+     */
     private fun displayStatus() {
         // Do something in response to clicking menu option
         val intent = Intent(this, DisplayStatus::class.java).apply{}
