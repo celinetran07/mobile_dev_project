@@ -21,19 +21,24 @@ import com.example.budget_app.database.SpendingViewModel
  */
 class DisplayStatus : AppCompatActivity() {
 
+    //get all values from mySpendingViewModel
     private lateinit var mySpendingViewModel: SpendingViewModel
+    /**
+     * onCreate method called when the DisplayStatus is called from the menu
+     */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        //set the layout to display status
         setContentView(R.layout.activity_display_status)
+        //get data from mySpendingViewModel
         mySpendingViewModel = ViewModelProvider(this).get(SpendingViewModel::class.java)
+        //store data from mySpendingViewModel
         val totalSpending = mySpendingViewModel.getAllValues();
-
+        //find the recyclerview
         val recyclerview = findViewById<RecyclerView>(R.id.recyclerview)
-
         // this creates a vertical layout Manager
         recyclerview.layoutManager = LinearLayoutManager(this)
-
-        // ArrayList of class ItemsViewModel
+        // fill ArrayList of class ItemsViewModel that will be displayed in the display status fragment
         val data = ArrayList<ItemsViewModel>()
         data.add(ItemsViewModel(resources.getString(R.string.category1), totalSpending[0].totalSpending))
         data.add(ItemsViewModel(resources.getString(R.string.category2), totalSpending[1].totalSpending))
@@ -41,71 +46,82 @@ class DisplayStatus : AppCompatActivity() {
         data.add(ItemsViewModel(resources.getString(R.string.category4), totalSpending[3].totalSpending))
         data.add(ItemsViewModel(resources.getString(R.string.category5), totalSpending[4].totalSpending))
         data.add(ItemsViewModel(resources.getString(R.string.category6), totalSpending[5].totalSpending))
-
-
         // This will pass the ArrayList to our Adapter
         val adapter = CustomAdapter(data)
-
         // Setting the Adapter with the recyclerview
         recyclerview.adapter = adapter
     }
 
+    /**
+     * onCreateOptionsMenu inflates the menu
+     */
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         val inflater: MenuInflater = menuInflater
         inflater.inflate(R.menu.mymenu, menu)
         return true
     }
 
+    /**
+     * onOptionsItemSelected changes activities according to the selected page
+     */
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         // Handle item selection
         return when (item.itemId) {
             R.id.about -> {
-                //call method to do something
+                //call the About activity
                 displayAbout()
                 true
             }
             R.id.add_spending -> {
-                //call method to do something
+                //call the Add Spending activity
                 addSpending()
                 true
             }
             R.id.clear_entries -> {
-                //call method to do something
+                //call the Clear Entries activity
                 clearEntries()
                 true
             }
             R.id.current_status -> {
-                //call method to do something
+                //call the Display Current Status activity
                 displayStatus()
                 true
             }
             else -> super.onOptionsItemSelected(item)
         }
     }
-
+    /**
+     * displayAbout passes the DisplayAboutInfo activity through Intent
+     */
     private fun displayAbout() {
-        // Do something in response to clicking menu option
+        // Pass the DisplayAboutInfo activity using Intents
         val intent = Intent(this, DisplayAboutInfo::class.java).apply{}
         startActivity(intent)
 
     }
-
+    /**
+     * addSpending passes the AddSpending activity through Intent
+     */
     private fun addSpending() {
-        // Do something in response to clicking menu option
+        // Pass the AddSpending activity using Intents
         val intent = Intent(this, AddSpending::class.java).apply{}
         startActivity(intent)
 
     }
-
+    /**
+     * clearEntries passes the ClearEntities activity through Intent
+     */
     private fun clearEntries() {
-        // Do something in response to clicking menu option
+        // Pass the ClearEntities activity using Intents
         val intent = Intent(this, ClearEntities::class.java).apply{}
         startActivity(intent)
 
     }
-
+    /**
+     * displayStatus passes the DisplayStatus activity through Intent
+     */
     private fun displayStatus() {
-        // Do something in response to clicking menu option
+        // Pass the DisplayStatus activity using Intents
         val intent = Intent(this, DisplayStatus::class.java).apply{}
         startActivity(intent)
 

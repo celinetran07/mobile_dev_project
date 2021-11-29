@@ -7,16 +7,25 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 
 /**
- * A simple [Fragment] subclass.
+ *
+ * Maria Barba 1932567
+ * Cathy Tham 1944919
+ * Celine Tran 1938648
+ *
+ * AboutFragment class is a fragment that displays information about the project
+ * members and the version.
  */
-class AboutFragment : Fragment() {
 
+class AboutFragment : Fragment() {
+    /**
+     * Creates fragment view
+     */
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        // Inflate the layout for this fragment
+        //returns fragment view
         return inflater!!.inflate(R.layout.fragment_about, container, false)
     }
 

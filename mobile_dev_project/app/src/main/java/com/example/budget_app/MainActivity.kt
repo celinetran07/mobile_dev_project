@@ -32,7 +32,9 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding : ActivityMainBinding
     private lateinit var mySpendingViewModel: SpendingViewModel
 
-
+    /**
+     * onCreate method called when the app is started
+     */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -65,6 +67,9 @@ class MainActivity : AppCompatActivity() {
         
     }
 
+    /**
+     * setPieFragmentCategories sets the correct values to the pie chart
+     */
     private fun setPieFragmentCategories() {
         //Get all spendings
         mySpendingViewModel = ViewModelProvider(this).get(SpendingViewModel::class.java)
@@ -84,34 +89,35 @@ class MainActivity : AppCompatActivity() {
 
         val giftsPercentage = CalculatePercentageProgress(totalSpending[5].totalSpending,spendingsTotal)
         giftsProg.progress=giftsPercentage
-        println("-------- "+totalSpending[5].totalSpending + " T "+ spendingsTotal)
-        println("-------- "+giftsPercentage)
+
         val housingPercentage = CalculatePercentageProgress(totalSpending[5].totalSpending+totalSpending[4].totalSpending+1,spendingsTotal)
         housingProg.progress=housingPercentage
-        println("-------- "+housingPercentage)
+
         val entertainmentPercentage =  CalculatePercentageProgress(totalSpending[5].totalSpending+totalSpending[4].totalSpending+totalSpending[3].totalSpending,spendingsTotal)
         entertainmentProg.progress=entertainmentPercentage
-        println("-------- "+entertainmentPercentage)
+
         val junkPercentage =  CalculatePercentageProgress(totalSpending[5].totalSpending+totalSpending[4].totalSpending+totalSpending[3].totalSpending+totalSpending[2].totalSpending+1,spendingsTotal)
         junkProg.progress=junkPercentage
-        println("-------- "+junkPercentage)
+
         val homePercentage =  CalculatePercentageProgress(totalSpending[5].totalSpending+totalSpending[4].totalSpending+totalSpending[3].totalSpending+totalSpending[2].totalSpending+totalSpending[1].totalSpending,spendingsTotal)
         homeProg.progress=homePercentage
-        println("-------- "+homePercentage)
+
         val transportationPercentage =  CalculatePercentageProgress(totalSpending[5].totalSpending+totalSpending[4].totalSpending+totalSpending[3].totalSpending+totalSpending[2].totalSpending+totalSpending[1].totalSpending+totalSpending[0].totalSpending,spendingsTotal)
         transportationProg.progress=transportationPercentage
-        println("-------- "+transportationPercentage)
-
     }
 
+    /**
+     * CalculatePercentageProgress calculates the percentage tof each category
+     */
     private fun CalculatePercentageProgress(progSpending: Double, spendingsTotal: Double): Int {
-        //println("progSpending "+progSpending)
-        //println("spendingsTotal "+spendingsTotal)
         val percentageForHundred = (progSpending/spendingsTotal)*100
 
         return percentageForHundred.toInt()
     }
 
+    /**
+     * replaceFragment replaces the fragment by the curent one
+     */
     private fun replaceFragment(fragment : Fragment) {
         val fragmentManager = supportFragmentManager
         val fragmentTransaction = fragmentManager.beginTransaction()
@@ -119,12 +125,18 @@ class MainActivity : AppCompatActivity() {
         fragmentTransaction.commit()
     }
 
+    /**
+     * onCreateOptionsMenu inflates the menu
+     */
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         val inflater: MenuInflater = menuInflater
         inflater.inflate(R.menu.mymenu, menu)
         return true
     }
 
+    /**
+     * onOptionsItemSelected changes activities according to the selected page
+     */
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         // Handle item selection
         return when (item.itemId) {
@@ -151,28 +163,36 @@ class MainActivity : AppCompatActivity() {
             else -> super.onOptionsItemSelected(item)
         }
     }
-
+    /**
+     * displayAbout passes the DisplayAboutInfo activity through Intent
+     */
     private fun displayAbout() {
         // Do something in response to clicking menu option
         val intent = Intent(this, DisplayAboutInfo::class.java).apply{}
         startActivity(intent)
 
     }
-
+    /**
+     * addSpending passes the AddSpending activity through Intent
+     */
     private fun addSpending() {
         // Do something in response to clicking menu option
         val intent = Intent(this, AddSpending::class.java).apply{}
         startActivity(intent)
 
     }
-
+    /**
+     * clearEntries passes the ClearEntities activity through Intent
+     */
     private fun clearEntries() {
         // Do something in response to clicking menu option
         val intent = Intent(this, ClearEntities::class.java).apply{}
         startActivity(intent)
 
     }
-
+    /**
+     * displayStatus passes the DisplayStatus activity through Intent
+     */
     private fun displayStatus() {
         // Do something in response to clicking menu option
         val intent = Intent(this, DisplayStatus::class.java).apply{}

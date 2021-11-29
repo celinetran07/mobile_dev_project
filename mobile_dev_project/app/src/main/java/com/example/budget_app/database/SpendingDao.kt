@@ -8,7 +8,7 @@ import androidx.room.*
  * Celine Tran 1938648
  *
  * The SpendingDao class creates a DAO which allows to access the database through queries.
- * It contains queries to Insert, Read, Delete and Update Spending values inside the databse.
+ * It contains queries to Insert, Read, Delete and Update Spending values inside the database.
  */
 
 @Dao
